@@ -5,8 +5,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Culette · Custom software and engineering prototypes</title>
-  <meta name="description" content="Culette builds engineering software, automates workflows and develops technical prototypes, from design optimization to computer vision.">
+  <meta name="description"
+    content="Culette builds engineering software, automates workflows and develops technical prototypes, from design optimization to computer vision.">
   <script>try { var t = localStorage.getItem('culette-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); document.documentElement.dataset.theme = t } catch (e) { }</script>
+  <link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;display=swap" rel="stylesheet"
@@ -223,8 +225,14 @@
       pointer-events: none
     }
 
-    body.locked {overflow: hidden}
-    .locked .nav {visibility: hidden}
+    body.locked {
+      overflow: hidden
+    }
+
+    .locked .nav {
+      visibility: hidden
+    }
+
     /* nav */
     .nav {
       position: fixed;
@@ -434,9 +442,15 @@
       pointer-events: auto
     }
 
-    .growth-rule button:not([hidden]) + .equation {visibility: hidden}
+    .growth-rule button:not([hidden])+.equation {
+      visibility: hidden
+    }
 
-    .coefficients {display: flex; align-items: center}
+    .coefficients {
+      display: flex;
+      align-items: center
+    }
+
     .coefficient {
       --cue-opacity: 0;
       --cue-gap: 2px;
@@ -453,9 +467,17 @@
       -webkit-user-select: none;
       user-select: none
     }
-    .coefficient i {margin-right: .35em}
-    .coefficient span {margin-left: .45em}
-    .coefficient::before, .coefficient::after {
+
+    .coefficient i {
+      margin-right: .35em
+    }
+
+    .coefficient span {
+      margin-left: .45em
+    }
+
+    .coefficient::before,
+    .coefficient::after {
       content: "";
       position: absolute;
       top: 50%;
@@ -467,17 +489,29 @@
       pointer-events: none
     }
 
-    .coefficient::before {left: 9px; transform: translate(calc(-1 * var(--cue-gap)), -50%) rotate(-135deg)}
-    .coefficient::after {right: 9px; transform: translate(var(--cue-gap), -50%) rotate(45deg)}
+    .coefficient::before {
+      left: 9px;
+      transform: translate(calc(-1 * var(--cue-gap)), -50%) rotate(-135deg)
+    }
+
+    .coefficient::after {
+      right: 9px;
+      transform: translate(var(--cue-gap), -50%) rotate(45deg)
+    }
 
     @media (prefers-reduced-motion: no-preference) {
-      html:not(.paused) .coefficient::before, html:not(.paused) .coefficient::after {
+
+      html:not(.paused) .coefficient::before,
+      html:not(.paused) .coefficient::after {
         transition: opacity .14s, transform .2s ease-out
       }
     }
 
     @media (hover: none) {
-      .coefficients:not(:has(.dragging)) .coefficient:first-child {--cue-opacity: .56; --cue-gap: 4px}
+      .coefficients:not(:has(.dragging)) .coefficient:first-child {
+        --cue-opacity: .56;
+        --cue-gap: 4px
+      }
     }
 
     .coefficient:is(:hover, :focus-visible, .dragging) {
@@ -485,16 +519,34 @@
       --cue-opacity: .9;
       --cue-gap: 5px
     }
+
     @media (max-width: 1180px) {
-      .equation {flex-direction: column; gap: 0; font-size: 16px}
-      .coefficient {font-size: 12px; padding: 0 13px}
-    }
-    @media (min-width: 861px) and (max-width: 1180px) {
-      .growth-rule {bottom: 1%}
+      .equation {
+        flex-direction: column;
+        gap: 0;
+        font-size: 16px
+      }
+
+      .coefficient {
+        font-size: 12px;
+        padding: 0 13px
+      }
     }
 
-    .growth-rule .alpha, .growth-rule .coefficient i {color: var(--amt)}
-    .growth-rule .coefficient i {font: italic 17px Georgia, serif}
+    @media (min-width: 861px) and (max-width: 1180px) {
+      .growth-rule {
+        bottom: 1%
+      }
+    }
+
+    .growth-rule .alpha,
+    .growth-rule .coefficient i {
+      color: var(--amt)
+    }
+
+    .growth-rule .coefficient i {
+      font: italic 17px Georgia, serif
+    }
 
     .copy {
       position: absolute;
@@ -546,7 +598,7 @@
     }
 
     .btn:hover svg {
-      transform: translateX(3px)
+      transform: rotate(var(--aim, 0deg)) translateX(3px)
     }
 
     .btn.pri {
@@ -615,10 +667,23 @@
       transition: opacity .22s;
       pointer-events: none
     }
-    .reticle.on:has(.inspect) + .symmetry {opacity: .7}
-    .paused .symmetry {display: none}
-    .reticle .rd.inspect {opacity: 1}
-    .reticle .rd.inward {left: auto; right: 24px}
+
+    .reticle.on:has(.inspect)+.symmetry {
+      opacity: .7
+    }
+
+    .paused .symmetry {
+      display: none
+    }
+
+    .reticle .rd.inspect {
+      opacity: 1
+    }
+
+    .reticle .rd.inward {
+      left: auto;
+      right: 24px
+    }
 
     @keyframes spin {
       to {
@@ -684,27 +749,108 @@
       transform: translateY(-150%)
     }
 
-    .skip-main:focus {transform: none}
-    #menu, #motion .play, .paused #motion .pause, [hidden] {display: none}
-    .paused #motion .play {display: block}
-    .paused {scroll-behavior: auto}
-    .paused *, .paused *::after {animation: none !important; transition: none !important}
-    .paused .track .ret {opacity: 1}
-    .paused .track .lit {stroke-dashoffset: 0}
-    .paused .hero.aim #gl {cursor: default}
-    .paused .reticle {display: none}
-    .band:not(#build) {padding-top: 0; scroll-margin-top: 28px}
-    #build {padding-top: clamp(50px, 6vw, 80px)}
-    [tabindex="-1"]:focus:not(:focus-visible) {outline: none}
-    .nav .tgl, .nav .cta, .btn.gh {box-shadow: inset 0 0 0 1px var(--mute)}
-    .tools button[aria-pressed=true] {font-weight: 500; border-bottom-width: 2px}
-    .tools button svg {display: block; margin: auto; width: 20px; height: 20px}
-    .nav .tgl:hover, .nav .cta:hover {box-shadow: inset 0 0 0 1px var(--ink)}
-    button {font: inherit; color: inherit; background: none; cursor: pointer; border: 0}
-    .btn {font-family: var(--sans)}
-    .lede {text-wrap: pretty}
-    :focus-visible, input:focus-visible, textarea:focus-visible {outline: 2px solid var(--amt); outline-offset: 3px}
-    .textlink, .offer a {
+    .skip-main:focus {
+      transform: none
+    }
+
+    #menu,
+    #motion .play,
+    .paused #motion .pause,
+    [hidden] {
+      display: none
+    }
+
+    .paused #motion .play {
+      display: block
+    }
+
+    .paused {
+      scroll-behavior: auto
+    }
+
+    .paused *,
+    .paused *::after {
+      animation: none !important;
+      transition: none !important
+    }
+
+    .paused .track .ret {
+      opacity: 1
+    }
+
+    .paused .track .lit {
+      stroke-dashoffset: 0
+    }
+
+    .paused .hero.aim #gl {
+      cursor: default
+    }
+
+    .paused .reticle {
+      display: none
+    }
+
+    .band:not(#build) {
+      padding-top: 0;
+      scroll-margin-top: 28px
+    }
+
+    #build {
+      padding-top: clamp(50px, 6vw, 80px)
+    }
+
+    [tabindex="-1"]:focus:not(:focus-visible) {
+      outline: none
+    }
+
+    .nav .tgl,
+    .nav .cta,
+    .btn.gh {
+      box-shadow: inset 0 0 0 1px var(--mute)
+    }
+
+    .tools button[aria-pressed=true] {
+      font-weight: 500;
+      border-bottom-width: 2px
+    }
+
+    .tools button svg {
+      display: block;
+      margin: auto;
+      width: 20px;
+      height: 20px
+    }
+
+    .nav .tgl:hover,
+    .nav .cta:hover {
+      box-shadow: inset 0 0 0 1px var(--ink)
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      cursor: pointer;
+      border: 0
+    }
+
+    .btn {
+      font-family: var(--sans)
+    }
+
+    .lede {
+      text-wrap: pretty
+    }
+
+    :focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--amt);
+      outline-offset: 3px
+    }
+
+    .textlink,
+    .offer a {
       display: inline-block;
       font-size: 16px;
       padding: 12px 0;
@@ -712,17 +858,77 @@
       text-underline-offset: 5px;
       text-decoration-color: var(--mute)
     }
-    .textlink::after, .offer a::after {content: " →"; color: var(--amt)}
-    .textlink:hover, .offer a:hover {text-decoration-color: var(--amt)}
-    details p, #status {color: var(--si)}
-    .pt .textlink {margin-top: 10px}
-    details {margin-top: 20px; border-block: 1px solid var(--rule)}
-    summary {cursor: pointer; font-size: 16px; padding: 13px 0}
-    summary::marker {color: var(--amt)}
-    details p {font-size: 16px; margin-top: 0}
-    #station {padding: 0; accent-color: var(--amt); height: 36px; margin: 0}
-    #reading {display: block; padding-bottom: 16px; font-size: 15px; font-variant-numeric: tabular-nums}
-    .tools {display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px}
+
+    /* arrows turn to face wherever the link really leads: --aim is measured on the page when the pointer arrives */
+    .textlink::after,
+    .offer a::after {
+      content: "→";
+      display: inline-block;
+      margin-left: .3em;
+      color: var(--amt);
+      transition: transform .5s cubic-bezier(.2, .7, .1, 1)
+    }
+
+    :is(.textlink, .offer a):is(:hover, :focus-visible)::after {
+      transform: rotate(var(--aim, 0deg))
+    }
+
+    .textlink:hover,
+    .offer a:hover {
+      text-decoration-color: var(--amt)
+    }
+
+    details p,
+    #status {
+      color: var(--si)
+    }
+
+    .pt .textlink {
+      margin-top: 10px
+    }
+
+    details {
+      margin-top: 20px;
+      border-block: 1px solid var(--rule)
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 16px;
+      padding: 13px 0
+    }
+
+    summary::marker {
+      color: var(--amt)
+    }
+
+    details p {
+      font-size: 16px;
+      margin-top: 0
+    }
+
+    #station {
+      padding: 0;
+      accent-color: var(--amt);
+      height: 36px;
+      margin: 0
+    }
+
+    #reading {
+      display: block;
+      padding-bottom: 16px;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 10px
+    }
+
     .tools button {
       color: var(--si);
       font-size: 15px;
@@ -731,8 +937,17 @@
       min-height: 44px;
       border-bottom: 1px solid var(--rule2)
     }
-    .tools button[aria-pressed=true], .tools button:hover {color: var(--ink); border-color: var(--amt)}
-    #right svg {transform: scaleX(-1)}
+
+    .tools button[aria-pressed=true],
+    .tools button:hover {
+      color: var(--ink);
+      border-color: var(--amt)
+    }
+
+    #right svg {
+      transform: scaleX(-1)
+    }
+
     .axes {
       position: absolute;
       bottom: 2%;
@@ -744,17 +959,58 @@
       pointer-events: none;
       opacity: 0
     }
-    .axes g:first-child {color: var(--amt)}
-    .axes text {fill: currentColor; text-anchor: middle; dominant-baseline: central}
-    .axes line {stroke: currentColor}
-    #roverView .plab {font-size: 14px; background: var(--navbg); padding: 0 3px; border-radius: 2px}
-    #roverView .plab::before {left: -6px}
-    #roverView.failed {aspect-ratio: auto; padding: 24px; color: var(--si)}
-    #roverView.failed canvas, #roverView.failed .plab {display: none}
-    #status {margin: 0; font-size: 16px}
-    #email {margin-top: 12px; overflow-wrap: anywhere}
+
+    .axes g:first-child {
+      color: var(--amt)
+    }
+
+    .axes text {
+      fill: currentColor;
+      text-anchor: middle;
+      dominant-baseline: central
+    }
+
+    .axes line {
+      stroke: currentColor
+    }
+
+    #roverView .plab {
+      font-size: 14px;
+      background: var(--navbg);
+      padding: 0 3px;
+      border-radius: 2px
+    }
+
+    #roverView .plab::before {
+      left: -6px
+    }
+
+    #roverView.failed {
+      aspect-ratio: auto;
+      padding: 24px;
+      color: var(--si)
+    }
+
+    #roverView.failed canvas,
+    #roverView.failed .plab {
+      display: none
+    }
+
+    #status {
+      margin: 0;
+      font-size: 16px
+    }
+
+    #email {
+      margin-top: 12px;
+      overflow-wrap: anywhere
+    }
+
     /* what we build */
-    .offers {margin-top: clamp(32px, 4vw, 64px)}
+    .offers {
+      margin-top: clamp(32px, 4vw, 64px)
+    }
+
     .offer {
       display: grid;
       grid-template-columns: 1fr 1.55fr auto;
@@ -764,7 +1020,11 @@
       border-top: 1px solid var(--rule);
       scroll-margin-top: 16px
     }
-    .offer:last-child {border-bottom: 1px solid var(--rule)}
+
+    .offer:last-child {
+      border-bottom: 1px solid var(--rule)
+    }
+
     .offer h3 {
       font-weight: 400;
       font-size: clamp(22px, 2.1vw, 30px);
@@ -773,9 +1033,23 @@
       margin: 0;
       text-wrap: balance
     }
-    .offer a {width: 185px; padding-top: 2px; min-height: 44px}
-    .offer p {margin: 0; color: var(--si); max-width: 57ch; text-wrap: pretty}
-    #calculations {scroll-margin-top: 150px}
+
+    .offer a {
+      width: 185px;
+      padding-top: 2px;
+      min-height: 44px
+    }
+
+    .offer p {
+      margin: 0;
+      color: var(--si);
+      max-width: 57ch;
+      text-wrap: pretty
+    }
+
+    #calculations {
+      scroll-margin-top: 150px
+    }
 
     /* work: one panel per project */
     .proj {
@@ -829,8 +1103,14 @@
       z-index: 2
     }
 
-    .scope:focus-visible {outline-offset: -3px}
-    .scope[aria-pressed=true] {cursor: zoom-out}
+    .scope:focus-visible {
+      outline-offset: -3px
+    }
+
+    .scope[aria-pressed=true] {
+      cursor: zoom-out
+    }
+
     .lens {
       position: absolute;
       border-radius: 50%;
@@ -842,8 +1122,13 @@
       box-shadow: 0 0 0 1px #eae8e18c, 0 0 0 3px #080a0e88;
       pointer-events: none
     }
-    .scope[aria-pressed=false] .lens {display: none}
-    .lens::before, .lens::after {
+
+    .scope[aria-pressed=false] .lens {
+      display: none
+    }
+
+    .lens::before,
+    .lens::after {
       content: "";
       position: absolute;
       inset: 3px;
@@ -851,7 +1136,11 @@
       width: 1px;
       margin: auto
     }
-    .lens::after {transform: rotate(90deg)}
+
+    .lens::after {
+      transform: rotate(90deg)
+    }
+
     .lens .bezel {
       position: absolute;
       inset: 3px;
@@ -859,6 +1148,7 @@
       background: repeating-conic-gradient(from -.5deg, #eae8e188 0deg 1deg, transparent 1deg 10deg);
       mask-image: radial-gradient(closest-side, transparent calc(100% - 3px), black calc(100% - 2px))
     }
+
     .lens .index {
       position: absolute;
       top: 3px;
@@ -1032,7 +1322,7 @@
       position: absolute;
       inset: 0 0 auto 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c) 45%, transparent), transparent)
+      background: linear-gradient(90deg, transparent calc(var(--lx) - 50%), color-mix(in srgb, var(--c) 45%, transparent) var(--lx), transparent calc(var(--lx) + 50%))
     }
 
     #work .pv {
@@ -1117,32 +1407,70 @@
       max-width: 32ch
     }
 
-    .track .ln {stroke: var(--rule2)}
+    .track .ln {
+      stroke: var(--rule2)
+    }
+
     .track .lit {
       stroke: var(--ink);
       stroke-width: 1.2;
       stroke-dasharray: 1;
       stroke-dashoffset: 1
     }
-    .track .ret {opacity: 0; stroke: var(--amt); stroke-width: 1.25}
-    .track .signal {opacity: .68}
-    .track .node {fill: var(--bg); stroke: var(--rule2); stroke-width: 1.2}
-    .track .core {fill: var(--amt); opacity: 0}
-    .track .node, .track .core {
+
+    .track .ret {
+      opacity: 0;
+      stroke: var(--amt);
+      stroke-width: 1.25
+    }
+
+    .track .signal {
+      opacity: .68
+    }
+
+    .track .node {
+      fill: var(--bg);
+      stroke: var(--rule2);
+      stroke-width: 1.2
+    }
+
+    .track .core {
+      fill: var(--amt);
+      opacity: 0
+    }
+
+    .track .node,
+    .track .core {
       transition: stroke .4s, opacity .4s;
       transition-delay: var(--arrival)
     }
-    .loop.go .node {stroke: var(--ink)}
-    .loop.go .core {opacity: 1}
-    .loop.go .lit {animation: draw 3.4s .2s forwards cubic-bezier(.6, 0, .2, 1)}
-    .loop.go .ret {animation: retn 1s 3.4s forwards}
+
+    .loop.go .node {
+      stroke: var(--ink)
+    }
+
+    .loop.go .core {
+      opacity: 1
+    }
+
+    .loop.go .lit {
+      animation: draw 3.4s .2s forwards cubic-bezier(.6, 0, .2, 1)
+    }
+
+    .loop.go .ret {
+      animation: retn 1s 3.4s forwards
+    }
 
     @keyframes draw {
-      to {stroke-dashoffset: 0}
+      to {
+        stroke-dashoffset: 0
+      }
     }
 
     @keyframes retn {
-      to {opacity: 1}
+      to {
+        opacity: 1
+      }
     }
 
     /* contact */
@@ -1195,7 +1523,188 @@
 
     footer {
       border-top: 1px solid var(--rule);
-      padding: 36px var(--pad) 48px
+      padding: 36px var(--pad) 48px;
+      position: relative
+    }
+
+    /* ---- hairlines are polished edges: they catch the light nearest the pointer ---- */
+    @property --lx {
+      syntax: "<percentage>";
+      inherits: true;
+      initial-value: 50%
+    }
+
+    #work .proj {
+      transition: --lx .6s cubic-bezier(.2, .7, .1, 1)
+    }
+
+    .offers,
+    .offer {
+      position: relative
+    }
+
+    .offer::before,
+    .offers::after,
+    footer::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      pointer-events: none;
+      opacity: var(--near, 0);
+      background: linear-gradient(90deg, transparent calc(var(--lx) - 190px), color-mix(in srgb, var(--ink) 60%, transparent) var(--lx), transparent calc(var(--lx) + 190px))
+    }
+
+    .offers::after {
+      inset: auto 0 0
+    }
+
+    /* ---- the page ends in a culet. The footer rule is the girdle of a brilliant cut drawn to its ideal proportions ---- */
+    .stone {
+      --w: 132px;
+      position: absolute;
+      left: 50%;
+      top: calc(var(--w) * -.148 - 1px);
+      width: var(--w);
+      height: calc(var(--w) * .58);
+      margin-left: calc(var(--w) / -2);
+      padding: 0;
+      cursor: help
+    }
+
+    .stone svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      fill: none
+    }
+
+    .stone .cut {
+      stroke: var(--mute);
+      stroke-opacity: .5;
+      vector-effect: non-scaling-stroke;
+      transition: stroke-opacity .4s
+    }
+
+    .stone .facets {
+      stroke: var(--mute);
+      stroke-opacity: .2;
+      vector-effect: non-scaling-stroke
+    }
+
+    .stone .culet {
+      stroke: var(--amt);
+      stroke-width: 2;
+      vector-effect: non-scaling-stroke
+    }
+
+    .stone:is(:hover, :focus-visible, [aria-expanded=true]) .cut {
+      stroke-opacity: 1
+    }
+
+    .stone .light path {
+      vector-effect: non-scaling-stroke;
+      stroke: var(--ink);
+      stroke-opacity: .75
+    }
+
+    .stone .light .fire {
+      stroke: var(--s);
+      stroke-opacity: .8;
+      mix-blend-mode: screen
+    }
+
+    [data-theme=light] .stone .light .fire {
+      mix-blend-mode: multiply
+    }
+
+    .legal {
+      display: grid;
+      width: 100%;
+      align-items: start
+    }
+
+    .legal>* {
+      grid-area: 1 / 1;
+      margin: 0;
+      transition: opacity .35s
+    }
+
+    .def {
+      justify-self: center;
+      font: 15px var(--sans);
+      color: var(--si);
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .def b {
+      font-weight: 400;
+      color: var(--amt)
+    }
+
+    .def i {
+      font-style: normal;
+      color: var(--mute);
+      margin: 0 .35em
+    }
+
+    footer:has(.stone:is(:hover, :focus-visible, [aria-expanded=true])) .def {
+      opacity: 1
+    }
+
+    @media(max-width:1180px) {
+      .stone {
+        --w: 84px
+      }
+
+      .def {
+        justify-self: start
+      }
+
+      footer:has(.stone:is(:hover, :focus-visible, [aria-expanded=true])) .legal small {
+        opacity: 0
+      }
+    }
+
+    /* ---- the return line is Morse; resting on it runs a decoder ---- */
+    .track .hit {
+      stroke: transparent;
+      stroke-width: 44;
+      pointer-events: stroke
+    }
+
+    .track .spell {
+      fill: var(--amt);
+      stroke: none;
+      font: 13px ui-monospace, monospace;
+      letter-spacing: .22em;
+      opacity: 0;
+      transition: opacity .3s
+    }
+
+    .loop.go .hit:hover~.spell {
+      opacity: .9
+    }
+
+    /* ---- the theme crystallises outward from its switch ---- */
+    .turning::view-transition-old(root),
+    .turning::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal
+    }
+
+    .turning *,
+    .turning *::before,
+    .turning *::after {
+      transition: none !important
+    }
+
+    .paused #clock .sec {
+      display: none
     }
 
     .foot {
@@ -1227,7 +1736,6 @@
     }
 
     .foot small {
-      width: 100%;
       color: var(--mute);
       font: 15px var(--sans)
     }
@@ -1239,10 +1747,22 @@
         grid-template-columns: minmax(0, 1fr)
       }
 
-      .proj:not(.flip) .pt {order: 0}
-      .pt .one {max-width: 54ch}
-      #work .proj {gap: 12px}
-      .proj > :last-child {width: min(100%, 620px); margin-inline: auto}
+      .proj:not(.flip) .pt {
+        order: 0
+      }
+
+      .pt .one {
+        max-width: 54ch
+      }
+
+      #work .proj {
+        gap: 12px
+      }
+
+      .proj> :last-child {
+        width: min(100%, 620px);
+        margin-inline: auto
+      }
     }
 
     @media(max-width:940px) {
@@ -1258,24 +1778,66 @@
         gap: 0;
         margin: 0
       }
-      .nav {gap: 8px; background: var(--bg)}
-      #menu {display: block; margin-left: auto; font-size: 16px; min-height: 44px}
-      #menu[aria-expanded=true] + .links {display: grid}
-      .offer {grid-template-columns: 1fr; gap: 14px}
-      .offer a {width: auto; justify-self: start}
-      .offer p {max-width: 65ch}
+
+      .nav {
+        gap: 8px;
+        background: var(--bg)
+      }
+
+      #menu {
+        display: block;
+        margin-left: auto;
+        font-size: 16px;
+        min-height: 44px
+      }
+
+      #menu[aria-expanded=true]+.links {
+        display: grid
+      }
+
+      .offer {
+        grid-template-columns: 1fr;
+        gap: 14px
+      }
+
+      .offer a {
+        width: auto;
+        justify-self: start
+      }
+
+      .offer p {
+        max-width: 65ch
+      }
     }
 
     @media(max-width:860px) {
-      .hero {display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: auto; min-height: max(650px, 96svh); padding: 320px var(--pad) 36px}
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        height: auto;
+        min-height: max(650px, 96svh);
+        padding: 320px var(--pad) 36px
+      }
+
       .growth-rule {
         position: relative;
         inset: auto;
         align-self: flex-end;
         margin-bottom: 6px
       }
-      .equation {font-size: 15px}
-      .copy {position: relative; inset: auto; width: 100%}
+
+      .equation {
+        font-size: 15px
+      }
+
+      .copy {
+        position: relative;
+        inset: auto;
+        width: 100%
+      }
+
       h1 {
         font-size: clamp(35px, 10.4vw, 56px);
         margin-bottom: 18px
@@ -1300,38 +1862,115 @@
         gap: 32px
       }
 
-      .loop li p {max-width: 50ch}
-      .loop h3 {margin-bottom: 6px}
+      .loop li p {
+        max-width: 50ch
+      }
+
+      .loop h3 {
+        margin-bottom: 6px
+      }
     }
 
     @media(max-width:560px) {
-      .nav {gap: 4px}
-      .brand {height: 22px}
-      .cta {font-size: 15px; padding: 0 10px}
-      .btn {padding: 0 14px; font-size: 15px; gap: 6px; height: 48px}
-      .actions {gap: 8px}
-      .tools {gap: 2px}
-      .tools button {padding: 0 7px}
-      #work .proj {padding: 18px 14px}
-      .proj[data-k=ce] .pv {min-height: 236px}
-      .pv .hint {font-size: 14px}
-      .foot nav {margin-left: 0; gap: 12px 20px}
+      .nav {
+        gap: 4px
+      }
+
+      .brand {
+        height: 22px
+      }
+
+      .cta {
+        font-size: 15px;
+        padding: 0 10px
+      }
+
+      .btn {
+        padding: 0 14px;
+        font-size: 15px;
+        gap: 6px;
+        height: 48px
+      }
+
+      .actions {
+        gap: 8px
+      }
+
+      .tools {
+        gap: 2px
+      }
+
+      .tools button {
+        padding: 0 7px
+      }
+
+      #work .proj {
+        padding: 18px 14px
+      }
+
+      .proj[data-k=ce] .pv {
+        min-height: 236px
+      }
+
+      .pv .hint {
+        font-size: 14px
+      }
+
+      .foot nav {
+        margin-left: 0;
+        gap: 12px 20px
+      }
     }
+
     @media(max-width:860px) and (max-height:740px) {
-      .hero {padding-top: 245px; min-height: 96svh; padding-bottom: 24px}
+      .hero {
+        padding-top: 245px;
+        min-height: 96svh;
+        padding-bottom: 24px
+      }
     }
+
     @media(max-width:560px) {
-      .growth-rule {width: 100%}
+      .growth-rule {
+        width: 100%
+      }
     }
+
     @media(max-width:370px) {
-      .brand {height: 18px}
-      .hero {padding-top: clamp(218px, 39svh, 320px); min-height: 96svh; padding-bottom: 24px}
-      h1 {font-size: 32px}
-      .lede {margin-bottom: 18px}
-      .nav {padding: 0 8px}
-      .btn {padding: 0 10px}
-      .btn svg {display: none}
-      .tools button {padding: 0 4px; font-size: 14px}
+      .brand {
+        height: 18px
+      }
+
+      .hero {
+        padding-top: clamp(218px, 39svh, 320px);
+        min-height: 96svh;
+        padding-bottom: 24px
+      }
+
+      h1 {
+        font-size: 32px
+      }
+
+      .lede {
+        margin-bottom: 18px
+      }
+
+      .nav {
+        padding: 0 8px
+      }
+
+      .btn {
+        padding: 0 10px
+      }
+
+      .btn svg {
+        display: none
+      }
+
+      .tools button {
+        padding: 0 4px;
+        font-size: 14px
+      }
     }
 
     @media(prefers-reduced-motion:reduce) {
@@ -1361,7 +2000,8 @@
     </nav>
     <button class="tgl" id="motion" type="button" title="Pause animations" aria-label="Pause animations">
       <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
-        <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/><path class="play" d="M3 1l11 7-11 7z"/>
+        <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z" />
+        <path class="play" d="M3 1l11 7-11 7z" />
       </svg>
     </button>
     <button class="tgl" id="tgl" type="button" aria-label="Switch to light theme" title="Switch theme"><svg
@@ -1380,21 +2020,55 @@
       <div class="growth-rule">
         <button type="button" aria-label="Reveal crystal growth equation" aria-controls="equation">α</button>
         <div class="equation" id="equation" tabindex="-1" role="group" aria-label="Crystal growth on a hexagonal grid">
-          <math aria-label="Before the freezing limit, each cell’s next value is u plus v plus alpha over twelve times the sum of the six neighbouring vapour differences.">
-            <msubsup><mi>s</mi><mi>i</mi><mo>′</mo></msubsup>
-            <mo>=</mo><msub><mi>u</mi><mi>i</mi></msub>
-            <mo>+</mo><msub><mi>v</mi><mi>i</mi></msub>
-            <mo>+</mo><mfrac><mi class="alpha">α</mi><mn>12</mn></mfrac>
-            <msub><mo>∑</mo><mrow><mi>j</mi><mo>∼</mo><mi>i</mi></mrow></msub>
-            <mo>(</mo><msub><mi>u</mi><mi>j</mi></msub><mo>−</mo><msub><mi>u</mi><mi>i</mi></msub><mo>)</mo>
+          <math
+            aria-label="Before the freezing limit, each cell’s next value is u plus v plus alpha over twelve times the sum of the six neighbouring vapour differences.">
+            <msubsup>
+              <mi>s</mi>
+              <mi>i</mi>
+              <mo>′</mo>
+            </msubsup>
+            <mo>=</mo>
+            <msub>
+              <mi>u</mi>
+              <mi>i</mi>
+            </msub>
+            <mo>+</mo>
+            <msub>
+              <mi>v</mi>
+              <mi>i</mi>
+            </msub>
+            <mo>+</mo>
+            <mfrac>
+              <mi class="alpha">α</mi>
+              <mn>12</mn>
+            </mfrac>
+            <msub>
+              <mo>∑</mo>
+              <mrow>
+                <mi>j</mi>
+                <mo>∼</mo>
+                <mi>i</mi>
+              </mrow>
+            </msub>
+            <mo>(</mo>
+            <msub>
+              <mi>u</mi>
+              <mi>j</mi>
+            </msub>
+            <mo>−</mo>
+            <msub>
+              <mi>u</mi>
+              <mi>i</mi>
+            </msub>
+            <mo>)</mo>
           </math>
           <div class="coefficients">
-            <span class="coefficient" role="slider" tabindex="0" aria-label="Diffusion, alpha"
-              aria-valuemin="0.25" aria-valuemax="1.20" aria-valuenow="0.60"><i>α</i>=<span id="alpha"></span></span>
+            <span class="coefficient" role="slider" tabindex="0" aria-label="Diffusion, alpha" aria-valuemin="0.25"
+              aria-valuemax="1.20" aria-valuenow="0.60"><i>α</i>=<span id="alpha"></span></span>
             <span class="coefficient" role="slider" tabindex="0" aria-label="Initial vapour level, beta"
               aria-valuemin="0.30" aria-valuemax="0.55" aria-valuenow="0.40"><i>β</i>=<span id="beta"></span></span>
-            <span class="coefficient" role="slider" tabindex="0" aria-label="Deposition rate, gamma"
-              aria-valuemin="0" aria-valuemax="0.0020" aria-valuenow="0.0001"><i>γ</i>=<span id="gamma"></span></span>
+            <span class="coefficient" role="slider" tabindex="0" aria-label="Deposition rate, gamma" aria-valuemin="0"
+              aria-valuemax="0.0020" aria-valuenow="0.0001"><i>γ</i>=<span id="gamma"></span></span>
           </div>
         </div>
       </div>
@@ -1402,8 +2076,10 @@
         <h1 id="h1">When existing tools fall short, we&nbsp;build better ones.</h1>
         <p class="lede">Our team develops custom software for automation, simulation and prototyping.</p>
         <div class="actions">
-          <a class="btn pri" href="#contact">Discuss a project<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <path d="M1 7h11M8 3l4 4-4 4" /></svg></a>
+          <a class="btn pri" href="#contact">Discuss a project<svg viewBox="0 0 14 14" fill="none" stroke="currentColor"
+              stroke-width="1.4" aria-hidden="true">
+              <path d="M1 7h11M8 3l4 4-4 4" />
+            </svg></a>
           <a class="btn gh" href="#build">What we build</a>
         </div>
       </div>
@@ -1415,7 +2091,9 @@
         </svg>
         <div class="rd" id="retd"></div>
       </div>
-      <svg class="symmetry" aria-hidden="true"><path/></svg>
+      <svg class="symmetry" aria-hidden="true">
+        <path />
+      </svg>
       <div class="cue" aria-hidden="true"></div>
     </section>
 
@@ -1425,7 +2103,8 @@
         <div class="offers">
           <div class="offer" id="engineering">
             <h3>Computational and engineering software</h3>
-            <p id="calculations">Run simulations, optimize designs and compare results against your own calculations.</p>
+            <p id="calculations">Run simulations, optimize designs and compare results against your own calculations.
+            </p>
             <a href="#ce">Explore DESYN</a>
           </div>
           <div class="offer" id="automation">
@@ -1449,10 +2128,12 @@
           <div class="pt">
             <p class="cat"><i></i>Engineering software</p>
             <h3 id="ce-t">DESYN</h3>
-            <p class="one">An offline tool for preliminary design of regeneratively cooled, 3D-printed LOX/methane thrust chambers.</p>
+            <p class="one">An offline tool for preliminary design of regeneratively cooled, 3D-printed LOX/methane
+              thrust chambers.</p>
             <details>
               <summary>Design workflow and thermal model</summary>
-              <p>DESYN takes a requirement card, generates a Pareto front of design options and exports the selected design as a checked STL. Every input is traceable.</p>
+              <p>DESYN takes a requirement card, generates a Pareto front of design options and exports the selected
+                design as a checked STL. Every input is traceable.</p>
               <p>Inspect simulated temperatures along a chamber based on LUMEN.</p>
               <label for="station">Distance from the injector
                 <input id="station" type="range" min="0" step="1" value="0">
@@ -1485,8 +2166,10 @@
             </figure>
             <div class="tools" role="group" aria-label="Ocea views">
               <button type="button" aria-pressed="true" data-view="indian-ocean.webp">Overview</button>
-              <button type="button" aria-pressed="false" data-view="currents.jpg" data-alt="Surface currents and observation points near the coast of India">Currents</button>
-              <button type="button" aria-pressed="false" data-view="arabian-sea.jpg" data-alt="Thermal map of the ocean with arrows showing current direction">Thermal</button>
+              <button type="button" aria-pressed="false" data-view="currents.jpg"
+                data-alt="Surface currents and observation points near the coast of India">Currents</button>
+              <button type="button" aria-pressed="false" data-view="arabian-sea.jpg"
+                data-alt="Thermal map of the ocean with arrows showing current direction">Thermal</button>
             </div>
           </div>
         </article>
@@ -1495,26 +2178,38 @@
           <div class="pt">
             <p class="cat"><i></i>Research in progress</p>
             <h3 id="rover-t">Autonomous rover</h3>
-            <p class="one">A tracked robot with cameras and a manipulator arm for remote inspection on rough terrain.</p>
+            <p class="one">A tracked robot with cameras and a manipulator arm for remote inspection on rough terrain.
+            </p>
             <a class="textlink" href="#prototyping">Software prototyping</a>
           </div>
           <div>
             <figure class="pv wait" id="roverView">
-              <canvas role="img" aria-label="3D model of the tracked rover. Use the controls below to rotate or separate the assemblies."></canvas>
+              <canvas role="img"
+                aria-label="3D model of the tracked rover. Use the controls below to rotate or separate the assemblies."></canvas>
               <svg class="axes" viewBox="-38 -38 76 76" aria-hidden="true">
-                <g><line/><text>x</text></g>
-                <g><line/><text>y</text></g>
-                <g><line/><text>z</text></g>
-                <circle r="1.7" fill="currentColor"/>
+                <g>
+                  <line /><text>x</text>
+                </g>
+                <g>
+                  <line /><text>y</text>
+                </g>
+                <g>
+                  <line /><text>z</text>
+                </g>
+                <circle r="1.7" fill="currentColor" />
               </svg>
             </figure>
             <div class="tools" id="roverTools" role="group" aria-label="Rover model controls" hidden>
               <button type="button" id="left" aria-label="Rotate rover left">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4v7h7M3 11a9 9 0 1 1 3 8"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3 4v7h7M3 11a9 9 0 1 1 3 8" />
+                </svg>
               </button>
               <button type="button" id="parts" aria-pressed="false">Show parts</button>
               <button type="button" id="right" aria-label="Rotate rover right">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4v7h7M3 11a9 9 0 1 1 3 8"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3 4v7h7M3 11a9 9 0 1 1 3 8" />
+                </svg>
               </button>
             </div>
           </div>
@@ -1559,7 +2254,8 @@
         <form id="form">
           <label for="fn">Name (optional)<input id="fn" autocomplete="name"></label>
           <label for="fe">Email<input id="fe" type="email" autocomplete="email" required></label>
-          <label for="fm">What are you trying to solve?<textarea id="fm" required aria-describedby="privacy"></textarea></label>
+          <label for="fm">What are you trying to solve?<textarea id="fm" required
+              aria-describedby="privacy"></textarea></label>
           <p class="formnote" id="privacy">Send the draft in your email app. Omit confidential details.</p>
           <div class="actions">
             <button class="btn pri" type="submit">Open email draft</button>
@@ -1575,9 +2271,15 @@
     <div class="wrap foot">
       <a class="brand" href="#top" aria-label="Culette home" id="footbrand">Culette</a>
       <nav aria-label="Footer"><a href="#build">Services</a><a href="#work">Work</a>
-        <a href="#approach">How we work</a><a href="#contact">Contact</a></nav>
-      <small>© 2026 Culette · Independent engineering team</small>
+        <a href="#approach">How we work</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="legal">
+        <small>© 2026 Culette · Your personal engineering team</small>
+        <p class="def" id="def"><b>culet</b><i>/ˈkjuːlɪt/</i>The smallest facet, at the very bottom of a cut stone.</p>
+      </div>
     </div>
+    <button class="stone" id="stone" type="button" aria-label="What is a culet?" aria-describedby="def"
+      aria-expanded="false"></button>
   </footer>
   <script>
     {
@@ -1666,12 +2368,12 @@
       const GLOW = 240; /* steps for fresh growth to cool from white-hot to black */
       /* ================= Reiter vapour automaton (D6 wedge-reduced) ================= */
       const PRESETS = [
-        {alpha: .60, beta: .40, gamma: .0001, noise: 2.0},
-        {alpha: .50, beta: .42, gamma: .0002, noise: .8},
-        {alpha: .60, beta: .38, gamma: .0001, noise: 1.2},
-        {alpha: .50, beta: .36, gamma: .0001, noise: 1.5},
-        {alpha: .45, beta: .40, gamma: .0001, noise: 1.2},
-        {alpha: .50, beta: .45, gamma: .0003, noise: .8}
+        { alpha: .60, beta: .40, gamma: .0001, noise: 2.0 },
+        { alpha: .50, beta: .42, gamma: .0002, noise: .8 },
+        { alpha: .60, beta: .38, gamma: .0001, noise: 1.2 },
+        { alpha: .50, beta: .36, gamma: .0001, noise: 1.5 },
+        { alpha: .45, beta: .40, gamma: .0001, noise: 1.2 },
+        { alpha: .50, beta: .45, gamma: .0003, noise: .8 }
       ];
       class Sim {
         constructor(G) {
@@ -1713,12 +2415,16 @@
           const { Wi, Nw, nb, s, u, v, fr, rec, dn, bw, noise, hd, rnd, birth } = this, g = grow ? this.gamma : 0, a = this.alpha / 12, lim = this.c - 10;
           for (let it = 0; it < n; it++) {
             if (this.step % DENS_EVERY === 0) this.density();
-            for (let k = 0; k < Nw; k++) { const i = Wi[k], o = k * 6;
-              if (rec[i] = fr[i] | fr[nb[o]] | fr[nb[o + 1]] | fr[nb[o + 2]] | fr[nb[o + 3]] | fr[nb[o + 4]] | fr[nb[o + 5]]) { v[i] = s[i] + (fr[i] || dn[bw[k]] <= DMAX ? g * (1 + noise * (rnd() * 2 - 1)) : 0); u[i] = 0; } else { v[i] = 0; u[i] = s[i]; } }
-            for (let k = 0; k < Nw; k++) { const i = Wi[k], o = k * 6, ui = u[i];
+            for (let k = 0; k < Nw; k++) {
+              const i = Wi[k], o = k * 6;
+              if (rec[i] = fr[i] | fr[nb[o]] | fr[nb[o + 1]] | fr[nb[o + 2]] | fr[nb[o + 3]] | fr[nb[o + 4]] | fr[nb[o + 5]]) { v[i] = s[i] + (fr[i] || dn[bw[k]] <= DMAX ? g * (1 + noise * (rnd() * 2 - 1)) : 0); u[i] = 0; } else { v[i] = 0; u[i] = s[i]; }
+            }
+            for (let k = 0; k < Nw; k++) {
+              const i = Wi[k], o = k * 6, ui = u[i];
               let ns = ui + a * (u[nb[o]] + u[nb[o + 1]] + u[nb[o + 2]] + u[nb[o + 3]] + u[nb[o + 4]] + u[nb[o + 5]] - 6 * ui) + v[i];
               if (!fr[i] && ns >= 1 && (!grow || dn[bw[k]] > DMAX)) ns = 0.999;
-              s[i] = ns; if (ns >= 1 && !fr[i]) { fr[i] = 1; birth[i] = this.step; this.ice++; if (hd[i] > this.maxR) this.maxR = hd[i]; } }
+              s[i] = ns; if (ns >= 1 && !fr[i]) { fr[i] = 1; birth[i] = this.step; this.ice++; if (hd[i] > this.maxR) this.maxR = hd[i]; }
+            }
             this.step++; if (this.maxR >= lim) this.done = true;
           }
         }
@@ -1898,7 +2604,7 @@ void main(){
             const output = $('span', control), key = output.id;
             const digits = key === 'gamma' ? 4 : 2;
             const min = Number(control.getAttribute('aria-valuemin')), max = Number(control.getAttribute('aria-valuemax'));
-            return {control, output, key, min, max, digits, step: 10 ** -digits};
+            return { control, output, key, min, max, digits, step: 10 ** -digits };
           });
           this.state = 'idle'; this.time = 0; this.stateT = 0; this.pulse = -1; this.dis = -1; this.show = 0; this.preset = 0;
           this.tilt = [0, 0]; this.tiltT = [0, 0]; this.ptr = null; this.down = false; this.lastMove = -10; this.light = 0.8; this.spot = 0; this.sp = null;
@@ -1936,12 +2642,19 @@ void main(){
         }
         buildRing() {
           let s = ''; const R = 92;
-          s += `<circle r="${R + 5}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width=".25" stroke-dasharray="0.6 1.4"/>`;
+          s += `<circle r="${R + 5}" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width=".25" pathLength="300" stroke-dasharray=".3 .7" stroke-dashoffset=".15"/>`;
+          /* five dashes to the second: the outer circle is a clock face, set to the visitor's own time */
+          s += '<g id="clock" stroke="currentColor"><line class="hr" y1="-99.4" y2="-94.6" stroke-width=".95"/><line class="min" y1="-100.6" y2="-93.4" stroke-width=".32"/><circle class="sec" cy="-97" r=".55" fill="currentColor" stroke="none"/></g>';
           s += '<g id="rg">';
           for (let i = 0; i < 120; i++) { const a = i * 3 * Math.PI / 180, L = i % 10 === 0 ? 4.6 : i % 5 === 0 ? 2.6 : 1.3, c = Math.cos(a), si = Math.sin(a); s += `<line x1="${(c * R).toFixed(2)}" y1="${(si * R).toFixed(2)}" x2="${(c * (R - L)).toFixed(2)}" y2="${(si * (R - L)).toFixed(2)}" stroke="currentColor" stroke-opacity="${i % 10 === 0 ? .55 : .25}" stroke-width="${i % 10 === 0 ? .32 : .2}"/>`; }
           for (let k = 0; k < 6; k++) { const a = (90 + k * 60) * Math.PI / 180, c = Math.cos(a), si = Math.sin(a); s += `<path d="M${(c * (R + 1.2)).toFixed(2)} ${(si * (R + 1.2)).toFixed(2)} l${(-si * 1.4 + c * 2.6).toFixed(2)} ${(c * 1.4 + si * 2.6).toFixed(2)} l${(si * 2.8).toFixed(2)} ${(-c * 2.8).toFixed(2)}z" fill="#E99A38" opacity=".7"/>`; }
           s += '</g>';
           this.ring.setAttribute('viewBox', '-100 -100 200 200'); this.ring.innerHTML = s; this.rg = $('#rg', this.ring);
+          this.hands = ['.hr', '.min', '.sec'].map(k => $('#clock ' + k, this.ring)); this.clock();
+        }
+        clock() {
+          const now = new Date(), s = now.getSeconds() + now.getMilliseconds() / 1000, m = now.getMinutes() + s / 60, h = now.getHours() % 12 + m / 60;
+          [h * 30, m * 6, s * 6].forEach((a, i) => this.hands[i].setAttribute('transform', `rotate(${a.toFixed(2)})`));
         }
         ringFont(sz) { const fs = 13 / (sz / 200); for (const t of $$('.rl', this.ring)) { t.setAttribute('font-size', fs.toFixed(2)); t.style.display = sz < 560 ? 'none' : ''; } }
         lightEquation(equation) {
@@ -1951,7 +2664,7 @@ void main(){
           let elapsed = 0;
           function glow(ms, level, variation) {
             elapsed += ms * (.65 + Math.random() * .7);
-            frames.push({offset: elapsed, opacity: level + Math.random() * variation, easing: 'ease-out'});
+            frames.push({ offset: elapsed, opacity: level + Math.random() * variation, easing: 'ease-out' });
           }
           glow(0, 0, 0);
           glow(25, .32, .28);
@@ -1967,23 +2680,25 @@ void main(){
           for (const frame of frames) frame.offset /= elapsed;
           this.filament = equation.animate(frames, elapsed);
         }
-        bindCoefficient({control, key, min, max, step, digits}) {
+        bindCoefficient({ control, key, min, max, step, digits }) {
           let drag;
           const current = () => this.overrides[key] ?? PRESETS[this.preset][key];
           const adjust = value => {
-            if (value === null) delete this.overrides[key];
-            else this.overrides[key] = +clamp(value, min, max).toFixed(digits);
+            const preset = PRESETS[this.preset][key];
+            const next = value === null ? preset : +clamp(value, min, max).toFixed(digits);
+            if (next === preset) delete this.overrides[key];
+            else this.overrides[key] = next;
             this.showCoefficients();
             // Beta sets the initial vapour field. Seed it once on release, never per pixel.
             if (key === 'beta' && drag) return;
-            this.applyCoefficients();
+            this.applyCoefficients(value === null);
           };
           control.setAttribute('aria-description', 'Drag right or up to increase, left or down to decrease. Use the arrow keys to adjust or Enter to restore the preset.');
           control.addEventListener('pointerdown', e => {
             if (drag || !e.isPrimary || e.button !== 0) return;
             this.filament?.cancel();
             control.setPointerCapture(e.pointerId);
-            drag = {id: e.pointerId, x: e.clientX, y: e.clientY, start: current()};
+            drag = { id: e.pointerId, x: e.clientX, y: e.clientY, start: current() };
             control.classList.add('dragging');
           });
           control.addEventListener('pointermove', e => {
@@ -2005,8 +2720,10 @@ void main(){
           control.addEventListener('dblclick', () => adjust(null));
           control.addEventListener('keydown', e => {
             const a = current();
-            const keys = {ArrowRight: a + step, ArrowUp: a + step, ArrowLeft: a - step, ArrowDown: a - step,
-              PageUp: a + 10 * step, PageDown: a - 10 * step, Home: min, End: max, Enter: null};
+            const keys = {
+              ArrowRight: a + step, ArrowUp: a + step, ArrowLeft: a - step, ArrowDown: a - step,
+              PageUp: a + 10 * step, PageDown: a - 10 * step, Home: min, End: max, Enter: null
+            };
             if (!Object.hasOwn(keys, e.key)) return;
             e.preventDefault();
             adjust(keys[e.key]);
@@ -2020,7 +2737,7 @@ void main(){
             const focused = document.activeElement === trigger;
             trigger.hidden = true;
             this.lightEquation(equation);
-            if (focused) equation.focus({preventScroll: true});
+            if (focused) equation.focus({ preventScroll: true });
           };
           trigger.addEventListener('pointerenter', e => {
             if (e.pointerType !== 'touch') reveal();
@@ -2062,7 +2779,7 @@ void main(){
           return [qx - 0.5 * r, r];
         }
         showCoefficients() {
-          for (const {control, output, key, digits} of this.controls) {
+          for (const { control, output, key, digits } of this.controls) {
             const value = (this.overrides[key] ?? PRESETS[this.preset][key]).toFixed(digits);
             if (output.textContent === value) continue;
             output.textContent = value;
@@ -2070,8 +2787,8 @@ void main(){
             control.setAttribute('aria-valuetext', value);
           }
         }
-        applyCoefficients() {
-          const {alpha, beta, gamma} = {...PRESETS[this.preset], ...this.overrides};
+        applyCoefficients(reset = false) {
+          const { alpha, beta, gamma } = { ...PRESETS[this.preset], ...this.overrides };
           const sim = this.sim;
           if (sim.alpha === alpha && sim.beta === beta && sim.gamma === gamma) return;
           if (this.state === 'idle') {
@@ -2083,7 +2800,8 @@ void main(){
               this.restart();
               this.tick(0);
             }, 140);
-          } else if (sim.beta !== beta || this.state !== 'grow') {
+          } else if (sim.beta !== beta || this.state !== 'grow' || (reset && !Object.keys(this.overrides).length)) {
+            // Returning to the tuned preset also clears ice grown under edited values.
             this.restart();
           } else {
             sim.alpha = alpha;
@@ -2102,6 +2820,8 @@ void main(){
           this.fade = 1;
         }
         next() {
+          // Experiments belong to this crystal. Each new seed uses its own complete preset.
+          this.overrides = {};
           this.preset = (this.preset + 1) % PRESETS.length;
           this.restart();
           this.fade = 0;
@@ -2172,11 +2892,21 @@ void main(){
           const deg = (this.rot - Math.PI / 6) * 180 / Math.PI;
           this.ring.style.transform = `perspective(${(this.Rpx * 2.6 * 1.25).toFixed(0)}px) rotateX(${(this.tilt[0]).toFixed(4)}rad) rotateY(${(-this.tilt[1]).toFixed(4)}rad)`;
           this.rg.setAttribute('transform', `rotate(${(-deg).toFixed(3)})`);
+          this.clock();
         }
         hud() {
           // A resting probe reveals the axial coordinates of the actual simulation cell.
           if (!FINE || !this.ptr || !this.inside || RM || this.time - this.lastMove < .7) return;
           if ((this._h = (this._h || 0) + 1) % 4) return;
+          // Out on the dial the probe reads the time instead.
+          const reach = Math.hypot(this.ptr[0] - this.cx, this.ptr[1] - this.cy) / this.Rpx;
+          if (reach > 1.005 && reach < 1.12) {
+            this.marks.setAttribute('d', '');
+            this.retd.classList.add('inspect');
+            this.retd.classList.toggle('inward', this.ptr[0] > this.cx);
+            this.retd.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' · your time';
+            return;
+          }
           const [q, r] = this.toAxial(...this.ptr).map(Math.round);
           const near = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) <= this.Rm;
           this.retd.classList.toggle('inspect', near);
@@ -2493,14 +3223,16 @@ void main(){
           const hover = pr.on && mx >= 0 && mx <= this.L;
           const inside = hover || pr.keyboard;
           if (inside) pr.mx = hover ? mx : $('#station').valueAsNumber;
+          /* the probe settles into the throat, the one station where the gas is exactly sonic */
+          const sonic = Math.abs(pr.mx - this.th[0]) < 4; if (sonic) pr.mx = this.th[0];
           pr.a += ((inside ? 1 : 0) - pr.a) * (1 - Math.exp(-dt * 14)); if (pr.a < .004) pr.a = 0;
           c.globalAlpha = 1 - .85 * pr.a; c.drawImage(this.labs, 0, 0); c.globalAlpha = 1;
           this.ro.style.opacity = pr.a.toFixed(3); if (!pr.a) return;
           const x = pr.mx, g = this.at(x), q = this.T(x), xs = Math.round(X(x)) + .5, yR = cy0 - (this.re + 1) * s - 16 * d, yB = cy0 + g[12] * s + 8 * d;
           c.strokeStyle = rgba(TH.ink, .5 * pr.a); c.lineWidth = d; c.beginPath(); c.moveTo(xs, yR + 6 * d); c.lineTo(xs, yB); c.stroke();
-          c.fillStyle = rgba(TH.ink, .9 * pr.a); c.beginPath(); for (const sg of [1, -1]) { const y = cy0 - sg * g[1] * s; c.moveTo(xs + 2.4 * d, y); c.arc(xs, y, 2.4 * d, 0, Math.PI * 2); } c.fill();
+          c.fillStyle = rgba(sonic ? TH.amt : TH.ink, .9 * pr.a); c.beginPath(); for (const sg of [1, -1]) { const y = cy0 - sg * g[1] * s; c.moveTo(xs + 2.4 * d, y); c.arc(xs, y, 2.4 * d, 0, Math.PI * 2); } c.fill();
           const a = this.ax(Math.min(x, this.Lr)), unc = x > this.Lr;
-          const txt = `<span class="k">${Math.round(x)} mm from the injector</span><span>Mach ${q.M.toFixed(2)} · wall ${unc ? 'uncooled, ~2,400' : Math.round(a[3])} K</span><span class="k">${unc ? 'no coolant channels here' : `coolant ${Math.round(a[2])} K at ${Math.round(a[1])} m/s`}</span>`;
+          const txt = `<span class="k">${Math.round(x)} mm ${sonic ? '· choked flow' : 'from the injector'}</span><span>Mach ${sonic ? '1.00' : q.M.toFixed(2)} · wall ${unc ? 'uncooled, ~2,400' : Math.round(a[3])} K</span><span class="k">${unc ? 'no coolant channels here' : `coolant ${Math.round(a[2])} K at ${Math.round(a[1])} m/s`}</span>`;
           if (txt !== pr.txt) { this.ro.innerHTML = pr.txt = txt; pr.w = this.ro.offsetWidth; }
           const fw = this.W / d, left = clamp(xs / d + 10, 2, fw - pr.w - 2);
           this.ro.style.transform = `translate(${left.toFixed(1)}px,${Math.max(yR / d, 66).toFixed(1)}px) translateY(-100%)`;
@@ -2525,6 +3257,11 @@ void main(){
           new IntersectionObserver(es => { this.visible = es[0].isIntersecting; }).observe(fig);
           new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); this.load(); } }, { rootMargin: '380px 0px' }).observe(fig);
           this.open = false; this.moved = 0;
+          /* the camera head keeps whoever is at the page in view */
+          this.gaze = 0; this.seen = null;
+          const look = e => { this.seen = [e.clientX, this.t]; };
+          addEventListener('pointermove', look, { passive: true }); addEventListener('pointerdown', look, { passive: true });
+          document.documentElement.addEventListener('pointerleave', () => { this.seen = null; });
           this.pinned = false;
           const toggleParts = () => {
             this.pinned = !this.pinned;
@@ -2582,6 +3319,13 @@ void main(){
               grp.items.push([lc, off]);
             }
           });
+          const head = byIndex.get(7);
+          if (head) {
+            /* the bundled three.js is trimmed and does not export Quaternion, so borrow it from the mesh */
+            const Q = head.quaternion.constructor, par = head.parent, toModel = par.getWorldQuaternion(new Q()).premultiply(model.getWorldQuaternion(new Q()).invert());
+            const pivot = this.groups[0].center;
+            this.head = { mesh: head, rest: head.quaternion.clone(), toModel, fromModel: toModel.clone().invert(), centre: pivot, pivot: par.worldToLocal(model.localToWorld(pivot.clone())), turn: new Q(), up: new T.Vector3(0, 1, 0) };
+          }
           /* frame the machine with room for its separated parts */
           this.target = new T.Vector3(0, size.y * .48, 0); this.rad = Math.max(size.x, size.z) * .5 + .3;
           this.ready = true; $('#roverTools').hidden = false; this.fig.classList.remove('wait'); this.resize();
@@ -2593,6 +3337,22 @@ void main(){
           const el = .3, dist = this.rad / Math.sin(this.cam.fov * Math.PI / 360) * (w / h < 1.2 ? 1.25 : 1);
           this.cam.position.set(0, this.target.y + Math.sin(el) * dist, Math.cos(el) * dist); this.cam.lookAt(this.target); this.cam.updateProjectionMatrix();
           this.cam.updateMatrixWorld();
+        }
+        /* pan the head toward the pointer at a servo's pace. Past its stops, or with nobody there, it looks ahead again. The front is -x */
+        look(dt) {
+          const H = this.head; if (!H) return;
+          let goal = 0;
+          if (this.seen && !RM && this.t - this.seen[1] < 5) {
+            const box = this.fig.getBoundingClientRect(), v = H.centre.clone(); this.model.updateMatrixWorld(); this.model.localToWorld(v).project(this.cam);
+            const a = Math.atan2(this.seen[0] - box.left - (v.x + 1) / 2 * this.w, 420) + Math.PI / 2 - this.yaw;
+            const turn = Math.atan2(Math.sin(a), Math.cos(a)); if (Math.abs(turn) < 2.1) goal = turn;
+          }
+          const step = clamp((goal - this.gaze) * (1 - Math.exp(-dt * 5)), -1.7 * dt, 1.7 * dt);
+          this.gaze = RM ? 0 : this.gaze + step;
+          H.turn.setFromAxisAngle(H.up, this.gaze).premultiply(H.fromModel).multiply(H.toModel);
+          const p = H.mesh.position, base = this.parts.find(q => q.mesh === H.mesh).base, shift = p.clone().sub(base);
+          p.copy(base).sub(H.pivot).applyQuaternion(H.turn).add(H.pivot).add(shift);
+          H.mesh.quaternion.copy(H.turn).multiply(H.rest);
         }
         drawAxes(opacity) {
           // Each column is one local axis seen from the rover camera.
@@ -2618,6 +3378,7 @@ void main(){
           if (!this.drag && !RM && !this.pinned && !this.open) this.yaw += dt * .09;
           this.model.rotation.y = this.yaw;
           for (const q of this.parts) { const dl = ASSEMBLIES[q.group].delay, f = easeIO(clamp((this.e - dl * .5) / (1 - dl * .5), 0, 1)); q.mesh.position.copy(q.base).addScaledVector(q.off, f); }
+          this.look(dt);
           this.model.updateMatrixWorld(true);
           const lo = smooth(.55, .85, this.e), T = window.THREE, v = new T.Vector3();
           this.drawAxes(lo * .88);
@@ -2668,7 +3429,7 @@ void main(){
       }
 
       function initTrack() {
-        const points = Array.from({length: 6}, (_, k) => {
+        const points = Array.from({ length: 6 }, (_, k) => {
           const angle = (k * 60 + 30) * Math.PI / 180;
           return [Math.cos(angle) * 11, Math.sin(angle) * 11].join(',');
         }).join(' ');
@@ -2683,6 +3444,8 @@ void main(){
           <g class="ret">
             <path class="signal" stroke-dasharray="${beats.join(' ')}" marker-start="url(#ah)"/>
           </g>
+          <path class="hit"/>
+          <text class="spell"></text>
           ${stages.map(() => `<g class="station">
             <polygon class="node" points="${points}"/>
             <circle class="core" r="3"/>
@@ -2703,6 +3466,10 @@ void main(){
             ? `M${x - 12} ${y} C${x - bend} ${y}, ${x - bend} ${endY}, ${x - 12} ${endY}`
             : `M${x} ${y - 12} C${x} ${y - bend}, ${endX} ${y - bend}, ${endX} ${y - 12}`;
           signal.setAttribute('d', curve);
+          $('.hit', track).setAttribute('d', vertical ? '' : curve);
+          const spell = $('.spell', track);
+          spell.setAttribute('x', (x + endX) / 2 - 52);
+          spell.setAttribute('y', y - 22);
           signal.setAttribute('pathLength', units * Math.max(1, Math.round(signal.getTotalLength() / 220)));
           positions.forEach(([cx, cy], i) => {
             nodes[i].setAttribute('transform', `translate(${cx} ${cy})`);
@@ -2722,22 +3489,46 @@ void main(){
           for (let i = 0; i < beats.length; i += 2) {
             const end = time + unit * beats[i];
             frames.push(
-              {offset: time / duration, opacity: .62},
-              {offset: (time + 60) / duration, opacity: .91},
-              {offset: (end - 60) / duration, opacity: .91},
-              {offset: end / duration, opacity: .62}
+              { offset: time / duration, opacity: .62 },
+              { offset: (time + 60) / duration, opacity: .91 },
+              { offset: (end - 60) / duration, opacity: .91 },
+              { offset: end / duration, opacity: .62 }
             );
             time = end + unit * beats[i + 1];
           }
-          frames.push({offset: 1, opacity: .62});
-          pulse = signal.animate(frames, {duration, delay: 4400, iterations: Infinity});
+          frames.push({ offset: 1, opacity: .62 });
+          pulse = signal.animate(frames, { duration, delay: 4400, iterations: Infinity });
           pulse.pause();
         }
+        // While someone rests on the line, key each letter as marks and resolve it once it is complete.
+        const hit = $('.hit', track), spell = $('.spell', track), unit = 180, word = 'CULETTE';
+        function decode() {
+          if (!hit.matches(':hover')) return;
+          const clock = pulse?.currentTime;
+          let text = word;
+          if (clock != null) {
+            let left = (clock - 4400) % (units * unit + 6500) / unit, beat = 0;
+            text = '';
+            for (let i = 0; i < signature.length && left >= 0; i++) {
+              let marks = '';
+              for (const mark of signature[i]) {
+                if (left >= 0) marks += mark === '.' ? '·' : '–';
+                left -= beats[beat] + beats[beat + 1];
+                beat += 2;
+              }
+              // the gap after a letter is three units: it is whole once the last mark has ended
+              text += left >= -beats[beat - 1] ? word[i] : marks;
+            }
+          }
+          if (spell.textContent !== text) spell.textContent = text;
+          requestAnimationFrame(decode);
+        }
+        hit.addEventListener('pointerenter', decode);
         new IntersectionObserver(([entry]) => {
           trackVisible = entry.isIntersecting;
           if (trackVisible) loop.classList.add('go');
           syncSignal();
-        }, {rootMargin: '-72px 0px -8%'}).observe(loop);
+        }, { rootMargin: '-72px 0px -8%' }).observe(loop);
       }
 
       /* ================= boot ================= */
@@ -2781,6 +3572,8 @@ void main(){
         const bw = sea.naturalWidth * scale, bh = sea.naturalHeight * scale;
         const x = clamp(lensX * w, radius + 4, w - radius - 4);
         const y = clamp(lensY * h, radius + 4, h - radius - 4);
+        // the bezel rolls with the lens, without slipping
+        $('.bezel', lens).style.transform = `rotate(${(x / radius).toFixed(3)}rad)`;
         lens.style.left = x + 'px';
         lens.style.top = y + 'px';
         lens.style.backgroundImage = `url("${sea.currentSrc}")`;
@@ -2870,7 +3663,128 @@ void main(){
         for (const c of comps) { c.redraw = true; if (c.theme) c.theme(); }
       }
       $('#tgl').setAttribute('aria-label', TH.light ? 'Switch to dark theme' : 'Switch to light theme');
-      $('#tgl').addEventListener('click', () => setTheme(TH.light ? 'dark' : 'light'));
+      $('#tgl').addEventListener('click', () => {
+        const to = TH.light ? 'dark' : 'light';
+        if (RM || motionPreference.matches || !document.startViewTransition) return setTheme(to);
+        const b = $('#tgl').getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+        // a hexagon's flats sit at cos 30° of its radius, so it needs that much extra to clear the far corner
+        const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) / S3;
+        const hex = r => `polygon(${Array.from({ length: 6 }, (_, k) => { const a = k * Math.PI / 3; return `${(x + r * Math.sin(a)).toFixed(1)}px ${(y - r * Math.cos(a)).toFixed(1)}px`; }).join(',')})`;
+        ROOT.classList.add('turning');
+        const turn = document.startViewTransition(() => setTheme(to));
+        turn.ready.then(() => ROOT.animate({ clipPath: [hex(7), hex(far)] }, { duration: 760, easing: 'cubic-bezier(.6, 0, .25, 1)', pseudoElement: '::view-transition-new(root)' })).catch(() => { });
+        turn.finished.finally(() => ROOT.classList.remove('turning'));
+      });
+
+      /* ================= quiet details ================= */
+      setInterval(() => { if (RM) hero.clock(); }, 5000);
+
+      // Arrows point where their link really goes: down the page, back up it, or out of it.
+      for (const link of $$('.textlink, .offer a, .hero .btn')) {
+        const aim = () => {
+          let deg = -45;
+          if (link.hash) {
+            const to = $(link.hash), a = link.getBoundingClientRect(), b = ($('h2, h3', to) || to).getBoundingClientRect();
+            deg = Math.atan2(b.top + b.height / 2 - a.top - a.height / 2, b.left + b.width / 2 - a.right) * 180 / Math.PI;
+          }
+          link.style.setProperty('--aim', deg.toFixed(1) + 'deg');
+        };
+        link.addEventListener('pointerenter', aim);
+        link.addEventListener('focus', aim);
+      }
+
+      // One light, held at the pointer, shared by every hairline and by the stone in the footer.
+      const footer = $('footer'), cards = $$('#work .proj');
+      const edges = [...$$('.offer').map(el => [el, 'top']), [$('.offers'), 'bottom'], [footer, 'top']];
+      let lamp = null, lampDue = false;
+      function shine() {
+        lampDue = false;
+        for (const [el, side] of edges) {
+          const r = el.getBoundingClientRect(), dy = lamp && !RM ? lamp[1] - r[side] : 1e4;
+          // .offers would hand its values down to the rows, but each row always sets its own
+          el.style.setProperty('--near', Math.exp(-((dy / 110) ** 2)).toFixed(3));
+          if (lamp) el.style.setProperty('--lx', ((lamp[0] - r.left) / r.width * 100).toFixed(2) + '%');
+        }
+        for (const el of cards) {
+          const r = el.getBoundingClientRect(), on = lamp && !RM && lamp[1] > r.top - 40 && lamp[1] < r.bottom;
+          el.style.setProperty('--lx', on ? clamp((lamp[0] - r.left) / r.width * 100, 0, 100).toFixed(2) + '%' : '50%');
+        }
+        stone.lightFrom(lamp);
+      }
+      const relight = () => { if (!lampDue) { lampDue = true; requestAnimationFrame(shine); } };
+      addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { lamp = [e.clientX, e.clientY]; relight(); } }, { passive: true });
+      addEventListener('scroll', () => { if (lamp) relight(); }, { passive: true });
+      ROOT.addEventListener('pointerleave', () => { lamp = null; relight(); });
+
+      /* The stone. Units are girdle diameters: table 57%, crown 34.5°, pavilion 40.75°, the proportions Tolkowsky worked out in 1919.
+         A ray from the pointer enters at the table and is traced with Snell's law and diamond's own index, which differs by colour. At this
+         pavilion angle steep light meets the lower facets past the critical angle and turns back up; slanting light leaks out below. The
+         spread of the colours is the real one */
+      const stone = (() => {
+        const el = $('#stone'), rad = Math.PI / 180, table = .285, crown = -(.5 - table) * Math.tan(34.5 * rad), tip = .011, depth = (.5 - tip) * Math.tan(40.75 * rad);
+        const P = [[-table, crown], [table, crown], [.5, 0], [tip, depth], [-tip, depth], [-.5, 0]];
+        const SPECTRUM = [['#FF6A55', 2.407], ['#FFB454', 2.417], ['#8ADF8F', 2.427], ['#5AB8F5', 2.439], ['#A488FF', 2.451]];
+        const line = pts => 'M' + pts.map(p => p.map(v => v.toFixed(4)).join(' ')).join('L');
+        el.innerHTML = `<svg viewBox="-.5 -.148 1 .58" aria-hidden="true">
+          <defs><radialGradient id="reach" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1.9"><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+          <mask id="air" maskUnits="userSpaceOnUse" x="-2" y="-2" width="4" height="4"><rect x="-2" y="-2" width="4" height="4" fill="url(#reach)"/></mask></defs>
+          <path class="facets" d="M-.2 0L${-table} ${crown}M-.2 0L0 ${crown}L.2 0L${table} ${crown}M-.2 0L${-tip} ${depth}M.2 0L${tip} ${depth}"/>
+          <path class="cut" d="${line(P)}Z"/><path class="culet" d="M-.016 ${depth}L.016 ${depth}"/>
+          <g class="light" mask="url(#air)" opacity="0"><path class="in"/>${SPECTRUM.map(([c]) => `<path class="fire" style="--s:${c}"/>`).join('')}</g></svg>`;
+        const light = $('.light', el), inner = $('.in', el), fires = $$('.fire', el);
+        const bend = (d, n, ratio) => { const c = -(d[0] * n[0] + d[1] * n[1]), k = 1 - ratio * ratio * (1 - c * c); return k < 0 ? null : [0, 1].map(i => ratio * d[i] + (ratio * c - Math.sqrt(k)) * n[i]); };
+        function trace(from, index) {
+          let p = [.13, crown], d = [p[0] - from[0], p[1] - from[1]]; const l = Math.hypot(...d); d = [d[0] / l, d[1] / l];
+          const path = [from, p]; d = bend(d, [0, -1], 1 / index);
+          for (let bounce = 0, last = 0; bounce < 9; bounce++) {
+            let best = 1e9, side = -1, n;
+            for (let i = 0; i < 6; i++) {
+              if (i === last) continue;
+              const a = P[i], b = P[(i + 1) % 6], ex = b[0] - a[0], ey = b[1] - a[1], den = d[0] * ey - d[1] * ex; if (Math.abs(den) < 1e-9) continue;
+              const s = ((a[0] - p[0]) * ey - (a[1] - p[1]) * ex) / den, u = ((a[0] - p[0]) * d[1] - (a[1] - p[1]) * d[0]) / den;
+              if (s > 1e-6 && s < best && u >= 0 && u <= 1) { best = s; side = i; const m = Math.hypot(ex, ey); n = [-ey / m, ex / m]; } /* inward normal */
+            }
+            if (side < 0) break;
+            p = [p[0] + d[0] * best, p[1] + d[1] * best]; path.push(p); last = side;
+            const out = bend(d, n, index); if (out) return { path, exit: [p, [p[0] + out[0] * 2, p[1] + out[1] * 2]] };
+            const c = d[0] * n[0] + d[1] * n[1]; d = [d[0] - 2 * c * n[0], d[1] - 2 * c * n[1]];
+          }
+          return { path };
+        }
+        function shineFrom(from, strength) {
+          light.setAttribute('opacity', strength.toFixed(3)); if (strength < .01) return;
+          inner.setAttribute('d', line(trace(from, 2.427).path));
+          SPECTRUM.forEach(([, index], i) => { const { exit } = trace(from, index); fires[i].setAttribute('d', exit ? line(exit) : ''); });
+        }
+        let sweeping = 0;
+        function sweep() { /* for touch and the keyboard: pass a light over it once */
+          if (RM) return shineFrom([-.55, -1.5], el.getAttribute('aria-expanded') === 'true' ? 1 : 0);
+          const run = ++sweeping, t0 = performance.now();
+          const frame = now => { if (run !== sweeping) return; const t = Math.min(1, (now - t0) / 3200); shineFrom([lerp(-1.5, 1.5, easeIO(t)), -1.4], Math.sin(t * Math.PI)); if (t < 1) requestAnimationFrame(frame); else sweeping = 0; };
+          requestAnimationFrame(frame);
+        }
+        el.addEventListener('click', e => { const open = el.getAttribute('aria-expanded') !== 'true'; el.setAttribute('aria-expanded', String(open)); if (e.pointerType !== 'mouse') sweep(); });
+        const close = () => { el.setAttribute('aria-expanded', 'false'); if (RM) shineFrom([0, -1], 0); };
+        el.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+        el.addEventListener('blur', close);
+        return {
+          trace, lightFrom(at) {
+            if (sweeping) return;
+            const r = el.getBoundingClientRect(); if (r.top > innerHeight) return;
+            const p = at && !RM && [(at[0] - r.left - r.width / 2) / r.width, (at[1] - r.top) / r.width + crown];
+            /* only from above the table, and fading with distance */
+            shineFrom(p || [0, -1], p ? smooth(crown, crown - .12, p[1]) * (1 - smooth(1.4, 2.6, Math.hypot(...p))) : 0);
+          }
+        };
+      })();
+
+      // For whoever opens the console: a fresh crystal from the same automaton, small enough to print.
+      (window.requestIdleCallback || setTimeout)(() => {
+        const s = new Sim(65), R = s.c - 10; while (!s.done && s.step < 6000) s.advance(20);
+        const rows = [];
+        for (let r = -R; r <= R; r++) { let row = ''; for (let x = -2 * R; x <= 2 * R; x++) { const q = (x - r) / 2; row += Number.isInteger(q) && s.fr[s.cell(q, r)] ? '*' : ' '; } rows.push(row.trimEnd()); }
+        console.log(`%c${rows.join('\n')}\n\n%cGrown just now in ${s.step.toLocaleString('en-US')} steps, by the same code as the crystal on the page.\nThe amber line under “How we work” is worth reading. So is the lowest point of the stone in the footer.`, 'color:#E99A38;font:10px/1.0 ui-monospace,monospace', 'font:13px/1.6 system-ui,sans-serif');
+      });
 
       let last = performance.now();
       /* each component runs at its own frame budget, and only while on screen */

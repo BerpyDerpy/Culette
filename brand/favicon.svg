@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -55 960 960">
+  <style>
+    .a{fill:#F6F2EA}.b{fill:#CFC7B9}.c{fill:#A9A093}
+    @media (prefers-color-scheme:light){.a{fill:#14171D}.b{fill:#333A44}.c{fill:#555E69}}
+  </style>
+  <path class="c" d="M44 425V305L95 318zM690 40L870 195L780 118z"/>
+  <path class="a" d="M44 305L300 40L315 118L95 318zM300 40H690L780 118H315z"/>
+  <path class="b" d="M44 425L95 318L315 118L330 195zM315 118H780L870 195H330z"/>
+  <path class="b" d="M44 425V545L95 532zM44 545L300 810L315 732L95 532zM300 810H690L780 732H315z"/>
+  <path class="a" d="M44 425L95 532L315 732L330 655zM315 732H780L870 655H330z"/>
+  <path fill="#E99A38" d="M690 810L870 655L780 732zM500 240Q520 405 685 425Q520 445 500 610Q480 445 315 425Q480 405 500 240z"/>
+</svg>
