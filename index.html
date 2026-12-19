@@ -4,20 +4,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Culette · Engineering studio for problems nothing on the market solves</title>
-  <meta name="description"
-    content="Culette is an engineering studio. We design and build robots, engineering software and data systems for problems no off-the-shelf product solves.">
+  <title>Culette · Custom software and engineering prototypes</title>
+  <meta name="description" content="Culette builds engineering software, automates workflows and develops technical prototypes, from design optimization to computer vision.">
   <script>try { var t = localStorage.getItem('culette-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); document.documentElement.dataset.theme = t } catch (e) { }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&amp;display=swap" rel="stylesheet"
+    media="print" onload="this.media='all'">
   <style>
     /* VOICE   plain and confident: a small engineering studio talking to someone who has a problem
    IDEA    one story, read top to bottom: what we do, what you can get, proof, how it works, talk to us
    PICTURE a faint embossed crystal behind the hero; each project shown by one real thing: the machine, the engine wall, the product
    COLOUR  obsidian or warm-paper ground, ivory/graphite ink, amber only for emphasis; each project keeps its own accent dot
    TYPE    Geist only: light for display, regular for text and labels, nothing below 15px
-   LAYOUT  full-bleed hero; three offers in a row; projects as wide panels (one visual, three short lines), alternating sides */
+   LAYOUT  full-bleed hero; three ruled service rows; projects as wide panels with expandable technical detail */
     :root {
       color-scheme: dark;
       --bg: #080A0E;
@@ -27,7 +27,7 @@
       --rule2: rgba(182, 189, 198, .26);
       --ink: #EAE8E1;
       --si: #B6BDC6;
-      --mute: #8A929D;
+      --mute: #959EAA;
       --am: #E99A38;
       --amt: #E99A38;
       --navbg: rgba(8, 10, 14, .74);
@@ -45,7 +45,7 @@
       --rule2: rgba(20, 23, 29, .24);
       --ink: #14171D;
       --si: #3D444F;
-      --mute: #5F6670;
+      --mute: #555E69;
       --amt: #A35A0C;
       --navbg: rgba(238, 236, 230, .8);
       --prih: #000
@@ -71,10 +71,6 @@
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       transition: background-color .5s, color .5s
-    }
-
-    body.locked {
-      overflow: hidden
     }
 
     a {
@@ -182,7 +178,7 @@
     }
 
     /* intro */
-    #intro {
+    #intro:not([hidden]) {
       position: fixed;
       inset: 0;
       z-index: 60;
@@ -227,16 +223,18 @@
       pointer-events: none
     }
 
+    body.locked {overflow: hidden}
+    .locked .nav {visibility: hidden}
     /* nav */
     .nav {
       position: fixed;
       inset: 0 0 auto 0;
       z-index: 40;
       transform: translateZ(0);
-      contain: layout paint;
+      background: var(--navbg);
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 16px;
       height: 72px;
       padding: 0 var(--pad);
       border-bottom: 1px solid transparent;
@@ -246,22 +244,6 @@
     .nav.solid {
       background: var(--bg);
       border-color: var(--rule)
-    }
-
-    .pre-intro .brand {
-      visibility: hidden
-    }
-
-    .links,
-    .cta,
-    .tgl {
-      transition: opacity .9s .2s, box-shadow .2s, color .2s
-    }
-
-    .pre-intro .links,
-    .pre-intro .cta,
-    .pre-intro .tgl {
-      opacity: 0
     }
 
     .brand {
@@ -279,7 +261,8 @@
     .links {
       display: flex;
       gap: 28px;
-      margin-left: auto
+      margin-left: auto;
+      margin-right: 12px
     }
 
     .links a {
@@ -316,8 +299,8 @@
     }
 
     .tgl {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       flex: none;
       display: grid;
       place-items: center;
@@ -341,14 +324,14 @@
       transition: transform .6s cubic-bezier(.2, .7, .1, 1)
     }
 
-    [data-theme=light] .tgl svg {
+    [data-theme=light] #tgl svg {
       transform: rotate(180deg)
     }
 
     .cta {
       display: inline-flex;
       align-items: center;
-      height: 42px;
+      height: 44px;
       padding: 0 18px;
       border-radius: 2px;
       color: var(--ink);
@@ -409,18 +392,122 @@
       opacity: .45
     }
 
+    .growth-rule {
+      position: absolute;
+      z-index: 2;
+      right: var(--pad);
+      bottom: 3.5%;
+      pointer-events: none;
+      color: var(--mute)
+    }
+
+    .growth-rule::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 8px;
+      height: 8px;
+      border: solid var(--mute);
+      border-width: 0 1px 1px 0;
+      opacity: .6
+    }
+
+    .growth-rule button {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      pointer-events: auto;
+      color: var(--amt);
+      font: italic 20px Georgia, serif
+    }
+
+    .equation {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+      font-size: clamp(16px, 1.3vw, 19px);
+      pointer-events: auto
+    }
+
+    .growth-rule button:not([hidden]) + .equation {visibility: hidden}
+
+    .coefficients {display: flex; align-items: center}
+    .coefficient {
+      --cue-opacity: 0;
+      --cue-gap: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 14px;
+      height: 44px;
+      font: 13px/1.4 ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+      cursor: ew-resize;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none
+    }
+    .coefficient i {margin-right: .35em}
+    .coefficient span {margin-left: .45em}
+    .coefficient::before, .coefficient::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      border-top: 1px solid var(--amt);
+      border-right: 1px solid var(--amt);
+      opacity: var(--cue-opacity);
+      pointer-events: none
+    }
+
+    .coefficient::before {left: 9px; transform: translate(calc(-1 * var(--cue-gap)), -50%) rotate(-135deg)}
+    .coefficient::after {right: 9px; transform: translate(var(--cue-gap), -50%) rotate(45deg)}
+
+    @media (prefers-reduced-motion: no-preference) {
+      html:not(.paused) .coefficient::before, html:not(.paused) .coefficient::after {
+        transition: opacity .14s, transform .2s ease-out
+      }
+    }
+
+    @media (hover: none) {
+      .coefficients:not(:has(.dragging)) .coefficient:first-child {--cue-opacity: .56; --cue-gap: 4px}
+    }
+
+    .coefficient:is(:hover, :focus-visible, .dragging) {
+      color: var(--amt);
+      --cue-opacity: .9;
+      --cue-gap: 5px
+    }
+    @media (max-width: 1180px) {
+      .equation {flex-direction: column; gap: 0; font-size: 16px}
+      .coefficient {font-size: 12px; padding: 0 13px}
+    }
+    @media (min-width: 861px) and (max-width: 1180px) {
+      .growth-rule {bottom: 1%}
+    }
+
+    .growth-rule .alpha, .growth-rule .coefficient i {color: var(--amt)}
+    .growth-rule .coefficient i {font: italic 17px Georgia, serif}
+
     .copy {
       position: absolute;
       z-index: 3;
       left: var(--pad);
-      bottom: clamp(56px, 12vh, 140px);
-      width: min(660px, 48vw)
+      bottom: clamp(72px, 18svh, 200px);
+      width: min(700px, 46vw)
     }
 
     h1 {
       font-weight: 300;
-      font-size: clamp(46px, 5.4vw, 90px);
-      line-height: .98;
+      font-size: clamp(43px, 5vw, 76px);
+      line-height: 1.02;
       letter-spacing: -.04em;
       margin: 0 0 28px;
       text-wrap: balance
@@ -480,17 +567,6 @@
       box-shadow: inset 0 0 0 1px var(--ink)
     }
 
-    .fade-up {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity .9s cubic-bezier(.2, .7, .1, 1), transform .9s cubic-bezier(.2, .7, .1, 1)
-    }
-
-    .fade-up.in {
-      opacity: 1;
-      transform: none
-    }
-
     .reticle {
       position: absolute;
       z-index: 4;
@@ -517,8 +593,32 @@
     }
 
     .reticle .rd {
-      display: none
+      position: absolute;
+      left: 24px;
+      top: -9px;
+      white-space: pre;
+      font: 12px/1.5 ui-monospace, monospace;
+      color: var(--ink);
+      text-shadow: 0 0 4px var(--bg), 0 0 8px var(--bg);
+      opacity: 0;
+      transition: opacity .18s
     }
+
+    .symmetry {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      stroke: var(--amt);
+      fill: none;
+      opacity: 0;
+      transition: opacity .22s;
+      pointer-events: none
+    }
+    .reticle.on:has(.inspect) + .symmetry {opacity: .7}
+    .paused .symmetry {display: none}
+    .reticle .rd.inspect {opacity: 1}
+    .reticle .rd.inward {left: auto; right: 24px}
 
     @keyframes spin {
       to {
@@ -555,20 +655,6 @@
     }
 
     /* section heads */
-    .kicker {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      color: var(--mute);
-      font: 500 15px var(--sans);
-      margin: 0 0 22px
-    }
-
-    .kicker b {
-      font-weight: 400;
-      color: var(--ink)
-    }
-
     h2 {
       font-weight: 300;
       font-size: clamp(34px, 4vw, 58px);
@@ -576,7 +662,7 @@
       letter-spacing: -.035em;
       margin: 0;
       text-wrap: balance;
-      max-width: 20ch
+      max-width: 24ch
     }
 
     .sub {
@@ -587,48 +673,109 @@
       margin: 22px 0 0
     }
 
+    .skip-main {
+      position: fixed;
+      top: 10px;
+      left: 12px;
+      z-index: 60;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px;
+      transform: translateY(-150%)
+    }
+
+    .skip-main:focus {transform: none}
+    #menu, #motion .play, .paused #motion .pause, [hidden] {display: none}
+    .paused #motion .play {display: block}
+    .paused {scroll-behavior: auto}
+    .paused *, .paused *::after {animation: none !important; transition: none !important}
+    .paused .track .ret {opacity: 1}
+    .paused .track .lit {stroke-dashoffset: 0}
+    .paused .hero.aim #gl {cursor: default}
+    .paused .reticle {display: none}
+    .band:not(#build) {padding-top: 0; scroll-margin-top: 28px}
+    #build {padding-top: clamp(50px, 6vw, 80px)}
+    [tabindex="-1"]:focus:not(:focus-visible) {outline: none}
+    .nav .tgl, .nav .cta, .btn.gh {box-shadow: inset 0 0 0 1px var(--mute)}
+    .tools button[aria-pressed=true] {font-weight: 500; border-bottom-width: 2px}
+    .tools button svg {display: block; margin: auto; width: 20px; height: 20px}
+    .nav .tgl:hover, .nav .cta:hover {box-shadow: inset 0 0 0 1px var(--ink)}
+    button {font: inherit; color: inherit; background: none; cursor: pointer; border: 0}
+    .btn {font-family: var(--sans)}
+    .lede {text-wrap: pretty}
+    :focus-visible, input:focus-visible, textarea:focus-visible {outline: 2px solid var(--amt); outline-offset: 3px}
+    .textlink, .offer a {
+      display: inline-block;
+      font-size: 16px;
+      padding: 12px 0;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+      text-decoration-color: var(--mute)
+    }
+    .textlink::after, .offer a::after {content: " →"; color: var(--amt)}
+    .textlink:hover, .offer a:hover {text-decoration-color: var(--amt)}
+    details p, #status {color: var(--si)}
+    .pt .textlink {margin-top: 10px}
+    details {margin-top: 20px; border-block: 1px solid var(--rule)}
+    summary {cursor: pointer; font-size: 16px; padding: 13px 0}
+    summary::marker {color: var(--amt)}
+    details p {font-size: 16px; margin-top: 0}
+    #station {padding: 0; accent-color: var(--amt); height: 36px; margin: 0}
+    #reading {display: block; padding-bottom: 16px; font-size: 15px; font-variant-numeric: tabular-nums}
+    .tools {display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px}
+    .tools button {
+      color: var(--si);
+      font-size: 15px;
+      min-width: 44px;
+      padding: 0 12px;
+      min-height: 44px;
+      border-bottom: 1px solid var(--rule2)
+    }
+    .tools button[aria-pressed=true], .tools button:hover {color: var(--ink); border-color: var(--amt)}
+    #right svg {transform: scaleX(-1)}
+    .axes {
+      position: absolute;
+      bottom: 2%;
+      left: 2%;
+      z-index: 2;
+      width: clamp(54px, 15%, 76px);
+      font: 11px ui-monospace, monospace;
+      color: var(--si);
+      pointer-events: none;
+      opacity: 0
+    }
+    .axes g:first-child {color: var(--amt)}
+    .axes text {fill: currentColor; text-anchor: middle; dominant-baseline: central}
+    .axes line {stroke: currentColor}
+    #roverView .plab {font-size: 14px; background: var(--navbg); padding: 0 3px; border-radius: 2px}
+    #roverView .plab::before {left: -6px}
+    #roverView.failed {aspect-ratio: auto; padding: 24px; color: var(--si)}
+    #roverView.failed canvas, #roverView.failed .plab {display: none}
+    #status {margin: 0; font-size: 16px}
+    #email {margin-top: 12px; overflow-wrap: anywhere}
     /* what we build */
-    .offers {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0;
-      margin-top: clamp(44px, 6vw, 80px);
-      border-top: 1px solid var(--rule)
-    }
-
+    .offers {margin-top: clamp(32px, 4vw, 64px)}
     .offer {
-      padding: 30px 32px 10px 0;
-      margin-right: 32px;
-      border-right: 1px solid var(--rule);
-      display: flex;
-      flex-direction: column
+      display: grid;
+      grid-template-columns: 1fr 1.55fr auto;
+      gap: 4vw;
+      align-items: start;
+      padding: clamp(24px, 3vw, 44px) 0;
+      border-top: 1px solid var(--rule);
+      scroll-margin-top: 16px
     }
-
-    .offer:last-child {
-      border-right: 0;
-      margin-right: 0
-    }
-
-    .offer .n {
-      font: 15px var(--sans);
-      color: var(--mute);
-      margin: 0 0 30px
-    }
-
+    .offer:last-child {border-bottom: 1px solid var(--rule)}
     .offer h3 {
       font-weight: 400;
-      font-size: 23px;
-      letter-spacing: -.015em;
-      margin: 0 0 10px
+      font-size: clamp(22px, 2.1vw, 30px);
+      line-height: 1.22;
+      letter-spacing: -.025em;
+      margin: 0;
+      text-wrap: balance
     }
-
-    .offer p {
-      margin: 0 0 22px;
-      color: var(--si);
-      font-size: 17px;
-      line-height: 1.6;
-      max-width: 36ch
-    }
+    .offer a {width: 185px; padding-top: 2px; min-height: 44px}
+    .offer p {margin: 0; color: var(--si); max-width: 57ch; text-wrap: pretty}
+    #calculations {scroll-margin-top: 150px}
 
     /* work: one panel per project */
     .proj {
@@ -639,15 +786,15 @@
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       gap: clamp(28px, 4.5vw, 72px);
       align-items: center;
-      margin-top: clamp(64px, 8vw, 120px);
-      scroll-margin-top: 100px
+      margin-top: clamp(32px, 4vw, 64px);
+      scroll-margin-top: 16px
     }
 
     .proj.flip {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr)
     }
 
-    .proj.flip .pv {
+    .proj:not(.flip) .pt {
       order: 2
     }
 
@@ -671,6 +818,55 @@
     .proj[data-k=ocea] .pv img {
       -webkit-mask-image: radial-gradient(ellipse 58% 66% at 50% 46%, #000 50%, transparent 100%);
       mask-image: radial-gradient(ellipse 58% 66% at 50% 46%, #000 50%, transparent 100%)
+    }
+
+    .scope {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      padding: 0;
+      cursor: zoom-in;
+      z-index: 2
+    }
+
+    .scope:focus-visible {outline-offset: -3px}
+    .scope[aria-pressed=true] {cursor: zoom-out}
+    .lens {
+      position: absolute;
+      border-radius: 50%;
+      width: clamp(92px, 31%, 164px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      background-repeat: no-repeat;
+      background-color: #080a0e;
+      box-shadow: 0 0 0 1px #eae8e18c, 0 0 0 3px #080a0e88;
+      pointer-events: none
+    }
+    .scope[aria-pressed=false] .lens {display: none}
+    .lens::before, .lens::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-block: 6px solid #eae8e1;
+      width: 1px;
+      margin: auto
+    }
+    .lens::after {transform: rotate(90deg)}
+    .lens .bezel {
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(from -.5deg, #eae8e188 0deg 1deg, transparent 1deg 10deg);
+      mask-image: radial-gradient(closest-side, transparent calc(100% - 3px), black calc(100% - 2px))
+    }
+    .lens .index {
+      position: absolute;
+      top: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      border-inline: 3px solid transparent;
+      border-top: 5px solid #e99a38
     }
 
     .pv {
@@ -803,41 +999,12 @@
     }
 
     .pt .one {
+      text-wrap: pretty;
       margin: 0;
       color: var(--si);
       font-size: 18px;
       line-height: 1.55;
       max-width: 38ch
-    }
-
-    .pwr {
-      margin: 30px 0 0;
-      border-top: 1px solid var(--rule)
-    }
-
-    .pwr div {
-      display: grid;
-      grid-template-columns: 132px minmax(0, 1fr);
-      gap: 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--rule)
-    }
-
-    .pwr dt {
-      font: 15px/1.65 var(--sans);
-      color: var(--mute)
-    }
-
-    .pwr dd {
-      margin: 0;
-      font-size: 17px;
-      line-height: 1.55;
-      color: var(--ink)
-    }
-
-    .pwr dd.draft {
-      color: var(--mute);
-      font-style: italic
     }
 
     /* ---- project grounds: each project is a quiet card (lifted surface, hairline, accent thread on top); behind each visual a fine
@@ -911,109 +1078,71 @@
     /* how a project runs */
     .loop {
       position: relative;
-      margin-top: clamp(48px, 7vw, 96px)
+      margin-top: clamp(36px, 4vw, 60px)
     }
 
-    .loop svg.track {
+    .loop .track {
       position: absolute;
-      left: 0;
-      top: 0;
+      inset: 0;
       width: 100%;
-      height: 120px;
-      overflow: visible
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      fill: none
     }
 
     .loop .steps {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px;
-      padding-top: 120px
+      gap: clamp(24px, 3vw, 48px);
+      list-style: none;
+      margin: 0;
+      padding: 102px 0 0
     }
 
-    .loop .st h3 {
+    .loop h3 {
+      margin: 0 0 10px;
+      font-size: clamp(21px, 1.8vw, 26px);
       font-weight: 400;
-      font-size: 22px;
-      letter-spacing: -.015em;
-      margin: 0 0 8px;
-      display: flex;
-      align-items: baseline;
-      gap: 10px
+      line-height: 1.22;
+      letter-spacing: -.025em;
+      text-wrap: balance
     }
 
-    .loop .st h3 span {
-      font: 15px var(--sans);
-      color: var(--mute)
-    }
-
-    .loop .st p {
+    .loop li p {
       margin: 0;
       color: var(--si);
       font-size: 17px;
-      max-width: 30ch
+      text-wrap: pretty;
+      max-width: 32ch
     }
 
-    .track .ln {
-      stroke: var(--rule2);
-      stroke-width: 1;
-      fill: none
-    }
-
+    .track .ln {stroke: var(--rule2)}
     .track .lit {
       stroke: var(--ink);
       stroke-width: 1.2;
-      fill: none;
-      stroke-dasharray: var(--len);
-      stroke-dashoffset: var(--len)
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1
     }
-
-    .track .ret {
-      stroke: var(--am);
-      stroke-width: 1.2;
-      fill: none;
-      stroke-dasharray: 4 6;
-      opacity: 0
+    .track .ret {opacity: 0; stroke: var(--amt); stroke-width: 1.25}
+    .track .signal {opacity: .68}
+    .track .node {fill: var(--bg); stroke: var(--rule2); stroke-width: 1.2}
+    .track .core {fill: var(--amt); opacity: 0}
+    .track .node, .track .core {
+      transition: stroke .4s, opacity .4s;
+      transition-delay: var(--arrival)
     }
-
-    .track .node {
-      fill: var(--bg);
-      stroke: var(--rule2);
-      stroke-width: 1.2;
-      transition: stroke .4s, fill .4s
-    }
-
-    .track .node.on {
-      stroke: var(--ink);
-      fill: var(--g)
-    }
-
-    .track .core {
-      fill: var(--am);
-      opacity: 0;
-      transition: opacity .4s
-    }
-
-    .track .core.on {
-      opacity: 1
-    }
-
-    .loop.go .lit {
-      animation: draw 3.4s .2s forwards cubic-bezier(.6, 0, .2, 1)
-    }
-
-    .loop.go .ret {
-      animation: retn 1s 3.4s forwards
-    }
+    .loop.go .node {stroke: var(--ink)}
+    .loop.go .core {opacity: 1}
+    .loop.go .lit {animation: draw 3.4s .2s forwards cubic-bezier(.6, 0, .2, 1)}
+    .loop.go .ret {animation: retn 1s 3.4s forwards}
 
     @keyframes draw {
-      to {
-        stroke-dashoffset: 0
-      }
+      to {stroke-dashoffset: 0}
     }
 
     @keyframes retn {
-      to {
-        opacity: 1
-      }
+      to {opacity: 1}
     }
 
     /* contact */
@@ -1041,7 +1170,7 @@
       font: 16px var(--sans);
       color: var(--ink);
       background: var(--g2);
-      border: 1px solid var(--rule2);
+      border: 1px solid var(--mute);
       border-radius: 2px;
       padding: 12px 14px;
       width: 100%
@@ -1062,12 +1191,6 @@
       font: 15px var(--sans);
       color: var(--mute);
       margin: 4px 0 0
-    }
-
-    .sent {
-      font-size: 17px;
-      color: var(--ink);
-      margin: 0
     }
 
     footer {
@@ -1116,39 +1239,45 @@
         grid-template-columns: minmax(0, 1fr)
       }
 
-      .proj.flip .pv {
-        order: 0
-      }
+      .proj:not(.flip) .pt {order: 0}
+      .pt .one {max-width: 54ch}
+      #work .proj {gap: 12px}
+      .proj > :last-child {width: min(100%, 620px); margin-inline: auto}
     }
 
-    @media(max-width:1060px) {
+    @media(max-width:940px) {
       .links {
-        display: none
+        display: none;
+        position: absolute;
+        inset: 100% 0 auto;
+        max-height: calc(100svh - 72px);
+        overflow-y: auto;
+        background: var(--bg);
+        border-bottom: 1px solid var(--rule);
+        padding: 12px var(--pad) 24px;
+        gap: 0;
+        margin: 0
       }
-
-      .tgl {
-        margin-left: auto
-      }
+      .nav {gap: 8px; background: var(--bg)}
+      #menu {display: block; margin-left: auto; font-size: 16px; min-height: 44px}
+      #menu[aria-expanded=true] + .links {display: grid}
+      .offer {grid-template-columns: 1fr; gap: 14px}
+      .offer a {width: auto; justify-self: start}
+      .offer p {max-width: 65ch}
     }
 
     @media(max-width:860px) {
-      .links {
-        display: none
+      .hero {display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: auto; min-height: max(650px, 96svh); padding: 320px var(--pad) 36px}
+      .growth-rule {
+        position: relative;
+        inset: auto;
+        align-self: flex-end;
+        margin-bottom: 6px
       }
-
-      .tgl {
-        margin-left: auto
-      }
-
-      .copy {
-        left: 16px;
-        right: 16px;
-        width: auto;
-        bottom: max(36px, 5vh)
-      }
-
+      .equation {font-size: 15px}
+      .copy {position: relative; inset: auto; width: 100%}
       h1 {
-        font-size: clamp(38px, 11vw, 58px);
+        font-size: clamp(35px, 10.4vw, 56px);
         margin-bottom: 18px
       }
 
@@ -1161,45 +1290,48 @@
         display: none
       }
 
-      .offers {
-        grid-template-columns: minmax(0, 1fr)
-      }
-
-      .offer {
-        border-right: 0;
-        margin-right: 0;
-        border-bottom: 1px solid var(--rule);
-        padding-bottom: 26px
-      }
-
-      .offer .n {
-        margin-bottom: 12px
-      }
-
       .contact {
         grid-template-columns: minmax(0, 1fr)
       }
 
-      .loop svg.track {
-        display: none
+      .loop .steps {
+        grid-template-columns: 1fr;
+        padding: 0 0 0 clamp(54px, 9vw, 78px);
+        gap: 32px
       }
 
-      .loop .steps {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        padding-top: 0;
-        gap: 32px 20px
-      }
+      .loop li p {max-width: 50ch}
+      .loop h3 {margin-bottom: 6px}
     }
 
     @media(max-width:560px) {
-      .loop .steps {
-        grid-template-columns: minmax(0, 1fr)
-      }
-
-      .pwr div {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 2px
-      }
+      .nav {gap: 4px}
+      .brand {height: 22px}
+      .cta {font-size: 15px; padding: 0 10px}
+      .btn {padding: 0 14px; font-size: 15px; gap: 6px; height: 48px}
+      .actions {gap: 8px}
+      .tools {gap: 2px}
+      .tools button {padding: 0 7px}
+      #work .proj {padding: 18px 14px}
+      .proj[data-k=ce] .pv {min-height: 236px}
+      .pv .hint {font-size: 14px}
+      .foot nav {margin-left: 0; gap: 12px 20px}
+    }
+    @media(max-width:860px) and (max-height:740px) {
+      .hero {padding-top: 245px; min-height: 96svh; padding-bottom: 24px}
+    }
+    @media(max-width:560px) {
+      .growth-rule {width: 100%}
+    }
+    @media(max-width:370px) {
+      .brand {height: 18px}
+      .hero {padding-top: clamp(218px, 39svh, 320px); min-height: 96svh; padding-bottom: 24px}
+      h1 {font-size: 32px}
+      .lede {margin-bottom: 18px}
+      .nav {padding: 0 8px}
+      .btn {padding: 0 10px}
+      .btn svg {display: none}
+      .tools button {padding: 0 4px; font-size: 14px}
     }
 
     @media(prefers-reduced-motion:reduce) {
@@ -1214,43 +1346,66 @@
         animation: none
       }
 
-      .fade-up {
-        opacity: 1;
-        transform: none;
-        transition: none
-      }
     }
   </style>
 </head>
 
-<body class="pre-intro">
-  <div id="intro" aria-hidden="true"><button class="skip" type="button">Skip intro</button></div>
-
+<body>
+  <div id="intro" hidden><button class="skip" type="button">Skip intro</button></div>
+  <a class="skip-main" href="#build">Skip to services</a>
   <header class="nav" id="nav">
-    <a class="brand" href="#top" aria-label="Culette home" id="navbrand"></a>
-    <nav class="links" aria-label="Primary"><a href="#build">What we do</a><a href="#work">What we're working on</a><a
-        href="#approach">How a project runs</a></nav>
+    <a class="brand" href="#top" aria-label="Culette home" id="navbrand">Culette</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav class="links" id="links" aria-label="Primary">
+      <a href="#build">Services</a><a href="#work">Work</a><a href="#approach">How we work</a>
+    </nav>
+    <button class="tgl" id="motion" type="button" title="Pause animations" aria-label="Pause animations">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+        <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/><path class="play" d="M3 1l11 7-11 7z"/>
+      </svg>
+    </button>
     <button class="tgl" id="tgl" type="button" aria-label="Switch to light theme" title="Switch theme"><svg
         viewBox="-8 -8 16 16" aria-hidden="true">
         <polygon points="0,-7 6.06,-3.5 6.06,3.5 0,7 -6.06,3.5 -6.06,-3.5" fill="none" stroke="currentColor"
           stroke-width="1.2" />
         <path d="M0 -7L6.06 -3.5L6.06 3.5L0 7Z" fill="currentColor" />
       </svg></button>
-    <a class="cta" href="#contact">Start a project</a>
+    <a class="cta" href="#contact">Contact</a>
   </header>
 
   <main>
     <section class="hero" id="top" aria-label="Introduction">
       <canvas id="gl" aria-hidden="true"></canvas>
       <svg class="ring" id="ring" aria-hidden="true"></svg>
+      <div class="growth-rule">
+        <button type="button" aria-label="Reveal crystal growth equation" aria-controls="equation">α</button>
+        <div class="equation" id="equation" tabindex="-1" role="group" aria-label="Crystal growth on a hexagonal grid">
+          <math aria-label="Before the freezing limit, each cell’s next value is u plus v plus alpha over twelve times the sum of the six neighbouring vapour differences.">
+            <msubsup><mi>s</mi><mi>i</mi><mo>′</mo></msubsup>
+            <mo>=</mo><msub><mi>u</mi><mi>i</mi></msub>
+            <mo>+</mo><msub><mi>v</mi><mi>i</mi></msub>
+            <mo>+</mo><mfrac><mi class="alpha">α</mi><mn>12</mn></mfrac>
+            <msub><mo>∑</mo><mrow><mi>j</mi><mo>∼</mo><mi>i</mi></mrow></msub>
+            <mo>(</mo><msub><mi>u</mi><mi>j</mi></msub><mo>−</mo><msub><mi>u</mi><mi>i</mi></msub><mo>)</mo>
+          </math>
+          <div class="coefficients">
+            <span class="coefficient" role="slider" tabindex="0" aria-label="Diffusion, alpha"
+              aria-valuemin="0.25" aria-valuemax="1.20" aria-valuenow="0.60"><i>α</i>=<span id="alpha"></span></span>
+            <span class="coefficient" role="slider" tabindex="0" aria-label="Initial vapour level, beta"
+              aria-valuemin="0.30" aria-valuemax="0.55" aria-valuenow="0.40"><i>β</i>=<span id="beta"></span></span>
+            <span class="coefficient" role="slider" tabindex="0" aria-label="Deposition rate, gamma"
+              aria-valuemin="0" aria-valuemax="0.0020" aria-valuenow="0.0001"><i>γ</i>=<span id="gamma"></span></span>
+          </div>
+        </div>
+      </div>
       <div class="copy">
-        <h1 id="h1" class="fade-up">When nothing on the market fits, we build it.</h1>
-        <p class="lede fade-up">Culette is an engineering studio. We take problems no off-the-shelf product solves,
-          model them, build the technology and hand it over working.</p>
-        <div class="actions fade-up"><a class="btn pri" href="#work">See our work<svg viewBox="0 0 14 14" fill="none"
-              stroke="currentColor" stroke-width="1.4">
-              <path d="M1 7h11M8 3l4 4-4 4" />
-            </svg></a><a class="btn gh" href="#contact">Start a project</a></div>
+        <h1 id="h1">When existing tools fall short, we&nbsp;build better ones.</h1>
+        <p class="lede">Our team develops custom software for automation, simulation and prototyping.</p>
+        <div class="actions">
+          <a class="btn pri" href="#contact">Discuss a project<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M1 7h11M8 3l4 4-4 4" /></svg></a>
+          <a class="btn gh" href="#build">What we build</a>
+        </div>
       </div>
       <div class="reticle" id="ret" aria-hidden="true"><svg viewBox="-17 -17 34 34" fill="none" stroke="currentColor"
           stroke-width="1">
@@ -1260,172 +1415,157 @@
         </svg>
         <div class="rd" id="retd"></div>
       </div>
+      <svg class="symmetry" aria-hidden="true"><path/></svg>
       <div class="cue" aria-hidden="true"></div>
     </section>
 
     <section class="band" id="build">
       <div class="wrap">
-        <p class="kicker"><b>01</b>What we do</p>
-        <h2>Robots, engineering software and data systems, made to order.</h2>
-        <p class="sub">Most of what we build falls into one of three areas.</p>
+        <h2>What we build</h2>
         <div class="offers">
-          <div class="offer">
-            <p class="n">01</p>
-            <h3>Machines and robots</h3>
-            <p>Robots and autonomous machines for places that are rough, remote or unsafe for people.</p>
+          <div class="offer" id="engineering">
+            <h3>Computational and engineering software</h3>
+            <p id="calculations">Run simulations, optimize designs and compare results against your own calculations.</p>
+            <a href="#ce">Explore DESYN</a>
           </div>
-          <div class="offer">
-            <p class="n">02</p>
-            <h3>Engineering software</h3>
-            <p>Design and simulation tools that turn weeks of hand iteration into minutes, and show the working behind
-              every number.</p>
+          <div class="offer" id="automation">
+            <h3>Automation and internal systems</h3>
+            <p>Connect existing tools to match orders with shipments, flag discrepancies or generate reports.</p>
+            <a href="#contact">Discuss a workflow</a>
           </div>
-          <div class="offer">
-            <p class="n">03</p>
-            <h3>Data and AI systems</h3>
-            <p>Software that brings data from separate sources into one view, so a team can compare it and act on it.
-            </p>
+          <div class="offer" id="prototyping">
+            <h3>Technical development and prototyping</h3>
+            <p>Test computer vision on sample footage or build a specialized component for your software.</p>
+            <a href="#contact">Discuss an idea</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band" id="work" style="padding-top:0">
+    <section class="band" id="work">
       <div class="wrap">
-        <p class="kicker"><b>02</b>What we're working on</p>
-        <h2>Three projects, from the wall of a rocket engine to an ocean basin.</h2>
-
-
-        <article class="proj" id="rover" data-k="rover" aria-labelledby="rover-t">
-          <figure class="pv wait" id="roverView"><canvas
-              aria-label="3D model of the rover. Drag to turn it; hover or tap to separate it into its six assemblies."></canvas><span
-              class="hint">Drag to turn · hover or tap to see its parts</span></figure>
-          <div class="pt">
-            <p class="cat"><i></i>Machines and robots</p>
-            <h3 id="rover-t">Autonomous rover</h3>
-            <p class="one">A tracked robot for ground that is too rough or too risky to send a person across.</p>
-            <dl class="pwr">
-              <div>
-                <dt>The problem</dt>
-                <dd>Inspection and handling work on unsafe ground still means sending people into harm's way.</dd>
-              </div>
-              <div>
-                <dt>Our solution</dt>
-                <dd>A tracked platform with an arm, cameras and a sensor mast, built from six assemblies: drive, hull,
-                  arm, mast, sensor head and electronics.</dd>
-              </div>
-              <div>
-                <dt>Where it stands</dt>
-                <dd>In development, backed by a ₹15 lakh MSME grant.</dd>
-              </div>
-            </dl>
-          </div>
-        </article>
-
-        <article class="proj flip" id="ce" data-k="ce" aria-labelledby="ce-t">
-          <figure class="pv"><canvas data-w="thrust"
-              aria-label="Simulated sea-level firing of the LUMEN thrust chamber: hot gas speeds up through the throat and leaves the overexpanded bell nozzle as a plume pinched in by the surrounding air, with a bright Mach disk, while coolant runs back through channels in the wall"></canvas><span
-              class="hint"></span></figure>
+        <h2>Selected work</h2>
+        <article class="proj" id="ce" data-k="ce" aria-labelledby="ce-t">
           <div class="pt">
             <p class="cat"><i></i>Engineering software</p>
             <h3 id="ce-t">DESYN</h3>
-            <p class="one">A design tool for the cooling inside <span class="nw">3D-printed</span> rocket engines.</p>
-            <dl class="pwr">
-              <div>
-                <dt>The problem</dt>
-                <dd>A rocket engine is limited by heat. Designing the cooling channels inside its wall usually takes
-                  weeks of iteration by hand.</dd>
-              </div>
-              <div>
-                <dt>Our solution</dt>
-                <dd>Software that tests thousands of chamber and channel designs against the physics, then exports the
-                  best one as a file ready to <span class="nw">3D-print</span>.</dd>
-              </div>
-              <div>
-                <dt>Where it stands</dt>
-                <dd>Working, and tested on DLR's published LUMEN engine. It checked 7,200 designs in 12&nbsp;seconds,
-                  and DLR's own design came within 8% of its best result on coolant pressure drop.</dd>
-              </div>
-            </dl>
+            <p class="one">An offline tool for preliminary design of regeneratively cooled, 3D-printed LOX/methane thrust chambers.</p>
+            <details>
+              <summary>Design workflow and thermal model</summary>
+              <p>DESYN takes a requirement card, generates a Pareto front of design options and exports the selected design as a checked STL. Every input is traceable.</p>
+              <p>Inspect simulated temperatures along a chamber based on LUMEN.</p>
+              <label for="station">Distance from the injector
+                <input id="station" type="range" min="0" step="1" value="0">
+              </label>
+              <output id="reading" for="station"></output>
+            </details>
+            <a class="textlink" href="#contact">Discuss a calculation or model</a>
+          </div>
+          <figure class="pv"><canvas data-w="thrust" role="img"
+              aria-label="Rocket chamber cross-section. Hot gas accelerates through the throat as coolant travels back through the wall. The thermal model details include an adjustable readout."></canvas>
+            <figcaption class="hint"></figcaption>
+          </figure>
+        </article>
+
+        <article class="proj flip" id="ocea" data-k="ocea" aria-labelledby="ocea-t">
+          <div class="pt">
+            <p class="cat"><i></i>Scientific visualization</p>
+            <h3 id="ocea-t">Ocea</h3>
+            <p class="one">Ocea shows ocean forecasts and Argo float measurements at different depths in 3D.</p>
+            <a class="textlink" href="#contact">Discuss a data tool</a>
+          </div>
+          <div class="ocean">
+            <figure class="pv"><img src="assets/ocea-indian-ocean.webp"
+                alt="Indian Ocean overview with named seafloor ridges and observation instruments at the surface"
+                loading="lazy" width="935" height="550" id="sea">
+              <button class="scope" type="button" aria-pressed="false" aria-label="Magnify Ocea view"
+                aria-description="Use arrow keys to move the lens and Escape to close.">
+                <span class="lens" aria-hidden="true"><span class="bezel"></span><span class="index"></span></span>
+              </button>
+            </figure>
+            <div class="tools" role="group" aria-label="Ocea views">
+              <button type="button" aria-pressed="true" data-view="indian-ocean.webp">Overview</button>
+              <button type="button" aria-pressed="false" data-view="currents.jpg" data-alt="Surface currents and observation points near the coast of India">Currents</button>
+              <button type="button" aria-pressed="false" data-view="arabian-sea.jpg" data-alt="Thermal map of the ocean with arrows showing current direction">Thermal</button>
+            </div>
           </div>
         </article>
 
-        <article class="proj" id="ocea" data-k="ocea" aria-labelledby="ocea-t">
-          <figure class="pv"><img src="assets/ocea-indian-ocean.webp"
-              alt="Ocea showing the northern Indian Ocean as a 3D block above the globe: the sea floor ridges named and labelled with depths, with Argo floats, buoys and a glider at the surface"
-              loading="lazy" width="935" height="550"></figure>
+        <article class="proj" id="rover" data-k="rover" aria-labelledby="rover-t">
           <div class="pt">
-            <p class="cat"><i></i>Data and AI systems</p>
-            <h3 id="ocea-t">Ocea</h3>
-            <p class="one">The ocean in 3D, in a web browser.</p>
-            <dl class="pwr">
-              <div>
-                <dt>The problem</dt>
-                <dd>Ocean forecasts and float measurements lived in separate, mostly 2D tools, with no quick way to
-                  compare one with the other.</dd>
-              </div>
-              <div>
-                <dt>Our solution</dt>
-                <dd>A 3D ocean showing temperature, salinity and currents through the water column, with real Argo float
-                  measurements in the same view.</dd>
-              </div>
-              <div>
-                <dt>Where it stands</dt>
-                <dd>Working. One view covers 41 ocean regions, and you can step through a 28-step forecast and compare
-                  it with float measurements.</dd>
-              </div>
-            </dl>
+            <p class="cat"><i></i>Research in progress</p>
+            <h3 id="rover-t">Autonomous rover</h3>
+            <p class="one">A tracked robot with cameras and a manipulator arm for remote inspection on rough terrain.</p>
+            <a class="textlink" href="#prototyping">Software prototyping</a>
+          </div>
+          <div>
+            <figure class="pv wait" id="roverView">
+              <canvas role="img" aria-label="3D model of the tracked rover. Use the controls below to rotate or separate the assemblies."></canvas>
+              <svg class="axes" viewBox="-38 -38 76 76" aria-hidden="true">
+                <g><line/><text>x</text></g>
+                <g><line/><text>y</text></g>
+                <g><line/><text>z</text></g>
+                <circle r="1.7" fill="currentColor"/>
+              </svg>
+            </figure>
+            <div class="tools" id="roverTools" role="group" aria-label="Rover model controls" hidden>
+              <button type="button" id="left" aria-label="Rotate rover left">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4v7h7M3 11a9 9 0 1 1 3 8"/></svg>
+              </button>
+              <button type="button" id="parts" aria-pressed="false">Show parts</button>
+              <button type="button" id="right" aria-label="Rotate rover right">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4v7h7M3 11a9 9 0 1 1 3 8"/></svg>
+              </button>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="band" id="approach" style="padding-top:0">
+    <section class="band" id="approach">
       <div class="wrap">
-        <p class="kicker"><b>03</b>How a project runs</p>
-        <h2>Four steps, whatever we build.</h2>
-        <p class="sub">You see the model before we build anything.</p>
+        <h2>How we work</h2>
         <div class="loop" id="loop">
           <svg class="track" id="track" aria-hidden="true"></svg>
-          <div class="steps">
-            <div class="st">
-              <h3>Tell us the problem<span>01</span></h3>
-              <p>What has to work, where, and how you'll know it does.</p>
-            </div>
-            <div class="st">
-              <h3>We model it<span>02</span></h3>
-              <p>We simulate the system first, so the expensive mistakes happen on screen.</p>
-            </div>
-            <div class="st">
-              <h3>We build it<span>03</span></h3>
-              <p>Software, hardware or both, with sensors built in so we can measure how it performs.</p>
-            </div>
-            <div class="st">
-              <h3>It works<span>04</span></h3>
-              <p>We test it against the model, document it and hand it over.</p>
-            </div>
-          </div>
+          <ol class="steps" role="list">
+            <li>
+              <h3>Tell us the problem</h3>
+              <p>What has to work, where, and how you’ll know it does.</p>
+            </li>
+            <li>
+              <h3>We model it</h3>
+              <p>We map the workflow or simulate the system first, so the expensive mistakes happen on screen.</p>
+            </li>
+            <li>
+              <h3>We build it</h3>
+              <p>You try a working version with your own examples. We refine it together.</p>
+            </li>
+            <li>
+              <h3>We hand it over</h3>
+              <p>We test it against the model, document it and show your team how to run it.</p>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section class="band" id="contact" style="padding-top:0">
+    <section class="band" id="contact">
       <div class="wrap contact">
         <div>
-          <p class="kicker"><b>04</b>Contact</p>
-          <h2>Tell us what has to work.</h2>
-          <p class="sub">It might be a machine for a place people can't safely go, a design that has to hold up under
-            heat and pressure, or data spread across too many tools. A few lines is enough to start.</p>
+          <h2>Discuss a project</h2>
+          <p class="sub">A few lines about what you need are enough.</p>
+          <a class="textlink" id="email" href="mailto:mahithazari@culette.com">Email the team</a>
         </div>
-        <form id="form" novalidate>
-          <label for="fn">Name<input id="fn" name="name" autocomplete="name" required></label>
-          <label for="fe">Email<input id="fe" name="email" type="email" autocomplete="email" required></label>
-          <label for="fm">What are you trying to solve?<textarea id="fm" name="msg" required></textarea></label>
-          <div><button class="btn pri" type="submit" style="border:0;cursor:pointer">Send<svg viewBox="0 0 14 14"
-                fill="none" stroke="currentColor" stroke-width="1.4">
-                <path d="M1 7h11M8 3l4 4-4 4" />
-              </svg></button></div>
-
+        <form id="form">
+          <label for="fn">Name (optional)<input id="fn" autocomplete="name"></label>
+          <label for="fe">Email<input id="fe" type="email" autocomplete="email" required></label>
+          <label for="fm">What are you trying to solve?<textarea id="fm" required aria-describedby="privacy"></textarea></label>
+          <p class="formnote" id="privacy">Send the draft in your email app. Omit confidential details.</p>
+          <div class="actions">
+            <button class="btn pri" type="submit">Open email draft</button>
+            <button class="btn gh" id="copy" type="button">Copy enquiry</button>
+          </div>
+          <p id="status" role="status"></p>
         </form>
       </div>
     </section>
@@ -1433,10 +1573,10 @@
 
   <footer>
     <div class="wrap foot">
-      <a class="brand" href="#top" aria-label="Culette home" id="footbrand"></a>
-      <nav aria-label="Footer"><a href="#build">What we do</a><a href="#work">What we're working on</a><a
-          href="#approach">How a project runs</a><a href="#contact">Contact</a></nav>
-      <small>© 2026 Culette. Understand the system. Engineer the solution.</small>
+      <a class="brand" href="#top" aria-label="Culette home" id="footbrand">Culette</a>
+      <nav aria-label="Footer"><a href="#build">Services</a><a href="#work">Work</a>
+        <a href="#approach">How we work</a><a href="#contact">Contact</a></nav>
+      <small>© 2026 Culette · Independent engineering team</small>
     </div>
   </footer>
   <script>
@@ -1489,7 +1629,8 @@
 </svg>`;
       }
       const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-      const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+      let RM = motionPreference.matches;
       const FINE = matchMedia('(pointer: fine)').matches;
       const rngF = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
       const fmt = x => Math.round(x).toLocaleString('en-US');
@@ -1524,7 +1665,14 @@
       const DMAX = .58, DENS_EVERY = 12;
       const GLOW = 240; /* steps for fresh growth to cool from white-hot to black */
       /* ================= Reiter vapour automaton (D6 wedge-reduced) ================= */
-      const PRESETS = [[0.40, 0.0001, 0.60, 2.0], [0.42, 0.0002, 0.50, 0.8], [0.38, 0.0001, 0.60, 1.2], [0.36, 0.0001, 0.50, 1.5], [0.40, 0.0001, 0.45, 1.2], [0.45, 0.0003, 0.50, 0.8]];
+      const PRESETS = [
+        {alpha: .60, beta: .40, gamma: .0001, noise: 2.0},
+        {alpha: .50, beta: .42, gamma: .0002, noise: .8},
+        {alpha: .60, beta: .38, gamma: .0001, noise: 1.2},
+        {alpha: .50, beta: .36, gamma: .0001, noise: 1.5},
+        {alpha: .45, beta: .40, gamma: .0001, noise: 1.2},
+        {alpha: .50, beta: .45, gamma: .0003, noise: .8}
+      ];
       class Sim {
         constructor(G) {
           const N = this.N = G * G, c = this.c = (G - 1) / 2, SENT = N; this.G = G;
@@ -1554,8 +1702,9 @@
           this.byR = new Int32Array(N); this.rStart = cnt.slice(); for (let i = 0; i < N; i++) this.byR[cnt[hd[i]]++] = i;
           this.reset(0);
         }
-        reset(k) {
-          this.k = k; [this.beta, this.gamma, this.alpha, this.noise] = PRESETS[k % PRESETS.length];
+        reset(k, overrides = {}) {
+          this.k = k;
+          Object.assign(this, PRESETS[k % PRESETS.length], overrides);
           this.s.fill(this.beta); this.u.fill(this.beta); this.v.fill(0); this.fr.fill(0); this.birth.fill(0); this.rec.fill(0); this.dn.fill(0);
           const ci = this.c * this.G + this.c; this.s[ci] = 1; this.fr[ci] = 1;
           this.rnd = rngF(k * 7919 + 17); this.step = 0; this.maxR = 0; this.ice = 1; this.done = false;
@@ -1740,8 +1889,17 @@ void main(){
       class Hero {
         constructor() {
           this.theme(); this.fade = 1; this.el = $('#top'); this.cv = $('#gl'); this.ring = $('#ring'); this.ret = $('#ret'); this.retd = $('#retd');
-          const small = Math.min(screen.width, screen.height) < 700;
+          const small = Math.min(innerWidth, innerHeight) < 700;
           this.G = small ? 321 : 441; this.sim = new Sim(this.G);
+          this.marks = $('.symmetry path');
+          this.rule = $('.growth-rule');
+          this.overrides = {};
+          this.controls = $$('.coefficient', this.rule).map(control => {
+            const output = $('span', control), key = output.id;
+            const digits = key === 'gamma' ? 4 : 2;
+            const min = Number(control.getAttribute('aria-valuemin')), max = Number(control.getAttribute('aria-valuemax'));
+            return {control, output, key, min, max, digits, step: 10 ** -digits};
+          });
           this.state = 'idle'; this.time = 0; this.stateT = 0; this.pulse = -1; this.dis = -1; this.show = 0; this.preset = 0;
           this.tilt = [0, 0]; this.tiltT = [0, 0]; this.ptr = null; this.down = false; this.lastMove = -10; this.light = 0.8; this.spot = 0; this.sp = null;
           this.hist = new Float32Array(90); this.lastIce = 1; this.visible = true; this.dpr = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5); this.fps = 60;
@@ -1749,8 +1907,13 @@ void main(){
           if (this.P) { const gl = this.P.gl; this.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.tex); const lv = Math.floor(Math.log2(this.G)) + 1; gl.texStorage2D(gl.TEXTURE_2D, lv, gl.RGBA8, this.G, this.G); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.uniform1i(this.P.U.T, 0); }
           else this.fallback();
           this.upload();
+          this.showCoefficients();
           this.buildRing(); this.bind();
-          new ResizeObserver(() => this.resize()).observe(this.cv); this.resize();
+          const resize = new ResizeObserver(() => this.resize());
+          resize.observe(this.cv);
+          resize.observe($('.copy'));
+          resize.observe(this.rule);
+          this.resize();
           new IntersectionObserver(es => { this.visible = es[0].isIntersecting; }, { threshold: 0 }).observe(this.el);
         }
         theme() { const f = h => hx(h).map(v => v / 255); this.cols = TH.light ? { bg: f(TH.bg), ink: f('#14171D'), hi: [1, 1, 1], sh: f('#2E343D'), acc: f('#4F7FA8'), lt: 1 } : { bg: f(TH.bg), ink: f(TH.ink), hi: f('#F4F1EA'), sh: [0, 0, 0], acc: f(TH.am), lt: 0 }; this.fbc = pack(hx(mixHex(TH.bg, TH.light ? '#14171D' : TH.ink, .14))); }
@@ -1760,10 +1923,11 @@ void main(){
         }
         resize() {
           const r = this.cv.getBoundingClientRect(); this.Wc = r.width; this.Hc = r.height;
-          this.cv.width = Math.round(r.width * this.dpr); this.cv.height = Math.round(r.height * this.dpr);
-          const narrow = r.width < 860;
-          this.Rpx = narrow ? Math.min(r.width * 0.42, r.height * 0.25) : Math.min(r.height * 0.36, r.width * 0.25);
-          this.cx = narrow ? r.width * 0.5 : r.width * 0.665; this.cy = narrow ? r.height * 0.31 : r.height * 0.5;
+          this.redraw = true; this.cv.width = Math.round(r.width * this.dpr); this.cv.height = Math.round(r.height * this.dpr);
+          const narrow = r.width <= 860;
+          const space = this.rule.offsetTop - 80;
+          this.Rpx = narrow ? Math.min(r.width * 0.4, space * 0.46) : Math.min(r.height * 0.38, r.width * 0.215);
+          this.cx = narrow ? r.width * 0.5 : r.width * 0.735; this.cy = narrow ? 74 + space / 2 : r.height * 0.5;
           this.Rm = this.sim.c - 10; this.S = this.Rpx / this.Rm;
           const sz = this.Rpx * 2.16; this.ring.setAttribute('width', sz); this.ring.setAttribute('height', sz);
           this.ring.style.left = (this.cx - sz / 2) + 'px'; this.ring.style.top = (this.cy - sz / 2) + 'px';
@@ -1780,12 +1944,112 @@ void main(){
           this.ring.setAttribute('viewBox', '-100 -100 200 200'); this.ring.innerHTML = s; this.rg = $('#rg', this.ring);
         }
         ringFont(sz) { const fs = 13 / (sz / 200); for (const t of $$('.rl', this.ring)) { t.setAttribute('font-size', fs.toFixed(2)); t.style.display = sz < 560 ? 'none' : ''; } }
+        lightEquation(equation) {
+          if (RM || motionPreference.matches || !equation.animate) return;
+          // Two uneven attempts to light, then a slower return to steady brightness.
+          const frames = [];
+          let elapsed = 0;
+          function glow(ms, level, variation) {
+            elapsed += ms * (.65 + Math.random() * .7);
+            frames.push({offset: elapsed, opacity: level + Math.random() * variation, easing: 'ease-out'});
+          }
+          glow(0, 0, 0);
+          glow(25, .32, .28);
+          glow(65, .04, .06);
+          glow(115, .06, .08);
+          glow(18, .78, .19);
+          glow(54, .59, .15);
+          glow(38, .08, .14);
+          glow(74, .15, .11);
+          glow(36, .89, .1);
+          for (let i = 0; i < 4; i++) glow(44, .72 + i * .06, .1);
+          glow(175, 1, 0);
+          for (const frame of frames) frame.offset /= elapsed;
+          this.filament = equation.animate(frames, elapsed);
+        }
+        bindCoefficient({control, key, min, max, step, digits}) {
+          let drag;
+          const current = () => this.overrides[key] ?? PRESETS[this.preset][key];
+          const adjust = value => {
+            if (value === null) delete this.overrides[key];
+            else this.overrides[key] = +clamp(value, min, max).toFixed(digits);
+            this.showCoefficients();
+            // Beta sets the initial vapour field. Seed it once on release, never per pixel.
+            if (key === 'beta' && drag) return;
+            this.applyCoefficients();
+          };
+          control.setAttribute('aria-description', 'Drag right or up to increase, left or down to decrease. Use the arrow keys to adjust or Enter to restore the preset.');
+          control.addEventListener('pointerdown', e => {
+            if (drag || !e.isPrimary || e.button !== 0) return;
+            this.filament?.cancel();
+            control.setPointerCapture(e.pointerId);
+            drag = {id: e.pointerId, x: e.clientX, y: e.clientY, start: current()};
+            control.classList.add('dragging');
+          });
+          control.addEventListener('pointermove', e => {
+            if (drag?.id !== e.pointerId) return;
+            const dx = e.clientX - drag.x, dy = drag.y - e.clientY;
+            if (!drag.axis) {
+              if (Math.max(Math.abs(dx), Math.abs(dy)) < 4) return;
+              drag.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+            }
+            const distance = drag.axis === 'x' ? dx : dy;
+            adjust(drag.start + distance * (max - min) / 190);
+          });
+          control.addEventListener('lostpointercapture', e => {
+            if (drag?.id !== e.pointerId) return;
+            drag = null;
+            control.classList.remove('dragging');
+            if (key === 'beta') this.applyCoefficients();
+          });
+          control.addEventListener('dblclick', () => adjust(null));
+          control.addEventListener('keydown', e => {
+            const a = current();
+            const keys = {ArrowRight: a + step, ArrowUp: a + step, ArrowLeft: a - step, ArrowDown: a - step,
+              PageUp: a + 10 * step, PageDown: a - 10 * step, Home: min, End: max, Enter: null};
+            if (!Object.hasOwn(keys, e.key)) return;
+            e.preventDefault();
+            adjust(keys[e.key]);
+          });
+        }
         bind() {
-          const over = e => !e.target.closest('.copy,.hud,a,button');
-          const move = e => { const r = this.cv.getBoundingClientRect(); this.ptr = [e.clientX - r.left, e.clientY - r.top]; this.lastMove = this.time; this.inside = over(e); this.el.classList.toggle('aim', this.inside && FINE); };
+          this.controls.forEach(item => this.bindCoefficient(item));
+          const trigger = $('button', this.rule), equation = $('#equation', this.rule);
+          const reveal = () => {
+            if (trigger.hidden) return;
+            const focused = document.activeElement === trigger;
+            trigger.hidden = true;
+            this.lightEquation(equation);
+            if (focused) equation.focus({preventScroll: true});
+          };
+          trigger.addEventListener('pointerenter', e => {
+            if (e.pointerType !== 'touch') reveal();
+          });
+          trigger.addEventListener('focus', reveal);
+          trigger.addEventListener('click', reveal);
+          const over = e => !e.target.closest('.copy,a,button');
+          const move = e => {
+            if (e.target.closest('.growth-rule')) {
+              this.ptr = null;
+              this.inside = false;
+              this.el.classList.remove('aim');
+              return;
+            }
+            const r = this.cv.getBoundingClientRect();
+            this.ptr = [e.clientX - r.left, e.clientY - r.top];
+            this.lastMove = this.time;
+            this.inside = over(e);
+            this.retd.classList.remove('inspect');
+            this.el.classList.toggle('aim', this.inside && FINE);
+          };
           this.el.addEventListener('pointermove', move);
           this.el.addEventListener('pointerdown', e => { move(e); if (this.inside) this.down = true; });
-          addEventListener('pointerup', () => { this.down = false; });
+          const release = e => {
+            this.down = false;
+            if (e.pointerType !== 'mouse') this.ptr = null;
+          };
+          addEventListener('pointerup', release);
+          this.el.addEventListener('pointercancel', release);
           this.el.addEventListener('pointerleave', () => { this.ptr = null; this.down = false; this.el.classList.remove('aim'); });
         }
         toAxial(x, y) {
@@ -1797,15 +2061,58 @@ void main(){
           const c = Math.cos(this.rot), s = Math.sin(this.rot); const qx = c * lx - s * ly, qy = s * lx + c * ly; const r = qy / S3;
           return [qx - 0.5 * r, r];
         }
+        showCoefficients() {
+          for (const {control, output, key, digits} of this.controls) {
+            const value = (this.overrides[key] ?? PRESETS[this.preset][key]).toFixed(digits);
+            if (output.textContent === value) continue;
+            output.textContent = value;
+            control.setAttribute('aria-valuenow', value);
+            control.setAttribute('aria-valuetext', value);
+          }
+        }
+        applyCoefficients() {
+          const {alpha, beta, gamma} = {...PRESETS[this.preset], ...this.overrides};
+          const sim = this.sim;
+          if (sim.alpha === alpha && sim.beta === beta && sim.gamma === gamma) return;
+          if (this.state === 'idle') {
+            sim.reset(this.preset, this.overrides);
+          } else if (RM) {
+            clearTimeout(this.stillTimer);
+            this.stillTimer = setTimeout(() => {
+              if (!RM) return;
+              this.restart();
+              this.tick(0);
+            }, 140);
+          } else if (sim.beta !== beta || this.state !== 'grow') {
+            this.restart();
+          } else {
+            sim.alpha = alpha;
+            sim.gamma = gamma;
+          }
+        }
         nucleate() { this.state = 'grow'; this.stateT = 0; this.pulse = 0; this.ring.classList.add('on'); }
-        next() { this.preset = (this.preset + 1) % PRESETS.length; this.sim.reset(this.preset); this.lastIce = 1; this.hist.fill(0); this.state = 'grow'; this.stateT = 0; this.dis = -1; this.fade = 0; }
+        restart() {
+          this.sim.reset(this.preset, this.overrides);
+          this.showCoefficients();
+          this.lastIce = 1;
+          this.hist.fill(0);
+          this.state = 'grow';
+          this.stateT = 0;
+          this.dis = -1;
+          this.fade = 1;
+        }
+        next() {
+          this.preset = (this.preset + 1) % PRESETS.length;
+          this.restart();
+          this.fade = 0;
+        }
         upload() {
           this.sim.pack();
           if (this.P) { const gl = this.P.gl; gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, this.G, this.G, gl.RGBA, gl.UNSIGNED_BYTE, this.sim.tex); gl.generateMipmap(gl.TEXTURE_2D); }
         }
         tick(dt) {
           this.time += dt; this.stateT += dt; if (this.pulse >= 0) this.pulse += dt;
-          this.show = RM && this.state === 'grow' ? 0 : Math.min(1, this.show + dt * 0.8);
+          this.show = RM ? 1 : Math.min(1, this.show + dt * 0.8);
           this.ema = this.ema === undefined ? dt : this.ema * 0.95 + dt * 0.05;
           if (this.time > 4 && this.ema > 1.6 / this.fps && this.dpr > 0.8 && this.time - (this.lastDown || 0) > 2) { this.dpr = Math.max(0.75, this.dpr - 0.25); this.lastDown = this.time; this.ema = 0.016; this.resize(); }
           const sim = this.sim; let dirty = false;
@@ -1822,13 +2129,13 @@ void main(){
           if (this.ptr) { const g = [this.ptr[0], this.ptr[1]]; if (!this.sp) this.sp = g; else { const a = 1 - Math.exp(-dt * 14); this.sp[0] += (g[0] - this.sp[0]) * a; this.sp[1] += (g[1] - this.sp[1]) * a; } }
           /* full frame rate only while the pointer is in play; the sim keeps the same pace either way */
           const fps = idle && !this.down ? 30 : 60; if (fps !== this.fps) { this.fps = fps; this.ema = 1 / fps; }
-          if (this.state !== 'idle' && this.ptr && this.inside && this.state !== 'sub') {
+          if (!RM && this.state !== 'idle' && this.ptr && this.inside && this.state !== 'sub') {
             const [q, r] = this.toAxial(this.ptr[0], this.ptr[1]);
             if (Math.hypot(q + r / 2, r * S3) < this.sim.c - 4) { sim.inject(q, r, this.down ? 11 : 5, this.down ? 1 : 0.72); dirty = true; }
           }
           if (this.state === 'grow') {
             this.fade = Math.min(1, this.fade + dt * .45);
-            if (RM) sim.advance(400);
+            if (RM) sim.advance(260);
             else sim.advance(Math.round(clamp(dt * 285, 2, 12)));
             dirty = true;
             if (sim.done || sim.step > 16000) { this.state = 'ripen'; this.stateT = 0; }
@@ -1859,7 +2166,7 @@ void main(){
             c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = TH.bg; c.fillRect(0, 0, W, H);
             c.translate(this.cx * d, this.cy * d); c.rotate(-this.rot); c.scale(this.S * d, this.S * d); c.transform(1, 0, 0.5, S3, 0, 0); c.translate(-this.sim.c - 0.5, -this.sim.c - 0.5); c.imageSmoothingEnabled = true; c.drawImage(this.off, 0, 0);
           }
-          const on = !!(this.ptr && this.inside && FINE && this.state !== 'idle');
+          const on = !RM && !!(this.ptr && this.inside && FINE && this.state !== 'idle');
           if (on) { this.rp = this.rp ? [lerp(this.rp[0], this.ptr[0], .35), lerp(this.rp[1], this.ptr[1], .35)] : this.ptr.slice(); this.ret.style.transform = `translate(${this.rp[0].toFixed(1)}px,${this.rp[1].toFixed(1)}px)`; }
           if (on !== this._ron) { this._ron = on; this.ret.classList.toggle('on', on); }
           const deg = (this.rot - Math.PI / 6) * 180 / Math.PI;
@@ -1867,11 +2174,31 @@ void main(){
           this.rg.setAttribute('transform', `rotate(${(-deg).toFixed(3)})`);
         }
         hud() {
-          if ((this._h = (this._h || 0) + 1) % 5) return;
-          const sim = this.sim, rd = this.retd; if (this.ptr && this.inside) {
-            const [q, r] = this.toAxial(this.ptr[0], this.ptr[1]); const kc = sim.cell(q, r); rd.textContent = `q ${Math.round(q)}  r ${Math.round(r)}
-σ ${(kc === sim.N ? sim.beta : sim.s[kc]).toFixed(3)}${kc !== sim.N && sim.fr[kc] ? '  ice' : ''}`;
+          // A resting probe reveals the axial coordinates of the actual simulation cell.
+          if (!FINE || !this.ptr || !this.inside || RM || this.time - this.lastMove < .7) return;
+          if ((this._h = (this._h || 0) + 1) % 4) return;
+          const [q, r] = this.toAxial(...this.ptr).map(Math.round);
+          const near = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) <= this.Rm;
+          this.retd.classList.toggle('inspect', near);
+          if (!near) return;
+          // Rotate the selected lattice cell in 60° steps, then project through the crystal's tilt.
+          let marks = '';
+          if (Math.hypot(q + r / 2, r * S3) * this.S > 36) {
+            const M = tiltMat(...this.tilt), D = 2.6 * this.Rm;
+            const c = Math.cos(this.rot), s = Math.sin(this.rot);
+            let a = q, b = r;
+            for (let k = 1; k < 6; k++) {
+              [a, b] = [-b, a + b];
+              const x = c * (a + b / 2) + s * b * S3, y = c * b * S3 - s * (a + b / 2);
+              const scale = this.S * D / (D - M[2][0] * x - M[2][1] * y);
+              const px = this.cx + (M[0][0] * x + M[0][1] * y) * scale;
+              const py = this.cy - M[1][1] * y * scale;
+              marks += `M${px.toFixed(1)} ${py.toFixed(1)}m-4 0h3m2 0h3m-4 -4v3m0 2v3`;
+            }
           }
+          this.marks.setAttribute('d', marks);
+          this.retd.classList.toggle('inward', this.ptr[0] > this.cx);
+          this.retd.textContent = q === 0 && r === 0 ? '0, 0 · culet' : `q ${q}  r ${r}`;
         }
       }
 
@@ -1941,7 +2268,23 @@ void main(){
           /* probe: a hairline that reads DESYN's numbers at the station under the pointer (mouse hover; a tap holds it for a few seconds) */
           const fig = this.cv.parentNode; this.pr = { on: false, x: 0, mx: 0, a: 0, hold: 0, txt: '', w: 0 };
           this.ro = document.createElement('span'); this.ro.className = 'probe'; this.ro.setAttribute('aria-hidden', 'true'); fig.appendChild(this.ro);
-          const hint = fig.querySelector('.hint'); if (hint) hint.textContent = `${FINE ? 'Hover' : 'Tap'} along the engine to read its wall and coolant`;
+          const hint = fig.querySelector('.hint');
+          hint.textContent = FINE ? 'Hover over the chamber to inspect it' : 'Tap the chamber to inspect it';
+          const station = $('#station');
+          station.max = Math.floor(this.L);
+          station.value = Math.round(this.th[0]);
+          const read = () => {
+            const x = station.valueAsNumber, a = this.ax(x);
+            const label = x > this.Lr ? 'Uncooled extension' :
+              `Wall ${Math.round(a[3])} K · coolant ${Math.round(a[2])} K at ${Math.round(a[1])} m/s`;
+            $('#reading').value = `${x} mm · Mach ${this.T(x).M.toFixed(2)} · ${label}`;
+            station.setAttribute('aria-valuetext', x + ' millimetres');
+          };
+          read();
+          station.addEventListener('input', read);
+          this.fps = 30;
+          station.addEventListener('focus', () => { this.pr.keyboard = true; });
+          station.addEventListener('blur', () => { this.pr.keyboard = false; });
           const px = e => e.clientX - this.cv.getBoundingClientRect().left;
           this.cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || this.pr.hold > 0) { this.pr.x = px(e); this.pr.on = true; } });
           this.cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') this.pr.on = false; });
@@ -2049,9 +2392,9 @@ void main(){
           const xm = (this.Lr + this.L) / 2, wE = c.measureText('Uncooled extension').width, yE = cy0 - this.at(xm)[12] * s - 22 * d;
           if (X(xm) - wE / 2 > xCC + wCC / 2 + 8 * d || Math.abs(yE - yCC) > 18 * d) c.fillText('Uncooled extension', X(xm), yE);
           const xd = .55 * this.lam;
-          if (xd < this.xmax - this.L) { const xs = X(this.L + xd), yS = cy0 - this.env(xd) * s - 30 * d; c.fillText('Shock diamond', xs, yS); lead(xs, yS + 10 * d, cy0 - this.rm * s * 1.6); }
+          if (W / d > 385 && xd < this.xmax - this.L) { const xs = X(this.L + xd), yS = cy0 - this.env(xd) * s - 30 * d; c.fillText('Shock diamond', xs, yS); lead(xs, yS + 10 * d, cy0 - this.rm * s * 1.6); }
           /* the coolant label sits under the chamber, dropping clear of the bell wherever the figure is too narrow for it to end before the throat */
-          const tC = '← Coolant runs back through the wall', xEnd = (X(0) + c.measureText(tC).width + 6 * d - this.x0) / s;
+          const tC = W / d < 350 ? '← Coolant flow' : '← Coolant runs back through the wall', xEnd = (X(0) + c.measureText(tC).width + 6 * d - this.x0) / s;
           let rC = 0; for (const g of this.G) if (g[0] <= xEnd) rC = Math.max(rC, g[12]);
           c.textAlign = 'left'; c.fillText(tC, X(0), cy0 + rC * s + 24 * d);
         }
@@ -2076,7 +2419,10 @@ void main(){
           }
         }
         tick(dt) {
-          this.t += dt; if (!this.stat) this.build();
+          if (RM && this.stat && !this.pr.on && !this.pr.keyboard && !this.pr.a && this.staticFrame) return;
+          this.staticFrame = RM;
+          if (!RM) this.t += dt;
+          if (!this.stat) this.build();
           if (!RM) this.step(Math.min(dt, .05));
           const c = this.ctx, d = this.d, P = this.pal(), s = this.s, cy0 = this.cy0, X = x => this.x0 + x * s, L = this.L, W = this.W, H = this.H, lit = !TH.light, op = lit ? 'lighter' : 'source-over';
           c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; if (!this.pb) c.clearRect(0, 0, W, H); c.drawImage(this.stat, 0, 0);
@@ -2143,7 +2489,10 @@ void main(){
         probe(c, dt) {
           const pr = this.pr, s = this.s, d = this.d, cy0 = this.cy0, X = x => this.x0 + x * s;
           if (pr.hold > 0 && (pr.hold -= dt) <= 0) pr.on = false;
-          const mx = (pr.x * d - this.x0) / s, inside = pr.on && mx >= 0 && mx <= this.L; if (inside) pr.mx = mx;
+          const mx = (pr.x * d - this.x0) / s;
+          const hover = pr.on && mx >= 0 && mx <= this.L;
+          const inside = hover || pr.keyboard;
+          if (inside) pr.mx = hover ? mx : $('#station').valueAsNumber;
           pr.a += ((inside ? 1 : 0) - pr.a) * (1 - Math.exp(-dt * 14)); if (pr.a < .004) pr.a = 0;
           c.globalAlpha = 1 - .85 * pr.a; c.drawImage(this.labs, 0, 0); c.globalAlpha = 1;
           this.ro.style.opacity = pr.a.toFixed(3); if (!pr.a) return;
@@ -2153,8 +2502,8 @@ void main(){
           const a = this.ax(Math.min(x, this.Lr)), unc = x > this.Lr;
           const txt = `<span class="k">${Math.round(x)} mm from the injector</span><span>Mach ${q.M.toFixed(2)} · wall ${unc ? 'uncooled, ~2,400' : Math.round(a[3])} K</span><span class="k">${unc ? 'no coolant channels here' : `coolant ${Math.round(a[2])} K at ${Math.round(a[1])} m/s`}</span>`;
           if (txt !== pr.txt) { this.ro.innerHTML = pr.txt = txt; pr.w = this.ro.offsetWidth; }
-          const fw = this.W / d, left = xs / d + 10 + pr.w > fw - 6 ? xs / d - 10 - pr.w : xs / d + 10;
-          this.ro.style.transform = `translate(${left.toFixed(1)}px,${(yR / d).toFixed(1)}px) translateY(-100%)`;
+          const fw = this.W / d, left = clamp(xs / d + 10, 2, fw - pr.w - 2);
+          this.ro.style.transform = `translate(${left.toFixed(1)}px,${Math.max(yR / d, 66).toFixed(1)}px) translateY(-100%)`;
         }
       }
 
@@ -2170,22 +2519,32 @@ void main(){
       class RoverGL {
         constructor(fig) {
           this.fig = fig; this.cv = $('canvas', fig); this.fps = 30; this.visible = false; this.ready = false; this.e = 0; this.t = 0; this.yaw = .7; this.spin = 0; this.drag = null;
-          this.labs = ASSEMBLIES.map(a => { const s = document.createElement('span'); s.className = 'plab'; s.textContent = a.name; fig.appendChild(s); return s; });
+          this.axes = $('.axes', fig);
+          this.directions = $$('g', this.axes).map(g => [$('line', g), $('text', g)]);
+          this.labs = ASSEMBLIES.map(a => { const s = document.createElement('span'); s.className = 'plab'; s.setAttribute('aria-hidden', 'true'); s.textContent = a.name; fig.appendChild(s); return s; });
           new IntersectionObserver(es => { this.visible = es[0].isIntersecting; }).observe(fig);
-          new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); this.load(); } }, { rootMargin: '900px 0px' }).observe(fig);
+          new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); this.load(); } }, { rootMargin: '380px 0px' }).observe(fig);
           this.open = false; this.moved = 0;
+          this.pinned = false;
+          const toggleParts = () => {
+            this.pinned = !this.pinned;
+            $('#parts').setAttribute('aria-pressed', String(this.pinned));
+          };
+          $('#parts').addEventListener('click', toggleParts);
+          $('#left').addEventListener('click', () => { this.yaw -= Math.PI / 6; });
+          $('#right').addEventListener('click', () => { this.yaw += Math.PI / 6; });
           fig.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') this.open = true; });
           fig.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') this.open = false; });
           this.cv.addEventListener('pointerdown', e => { this.drag = [e.clientX, this.yaw]; this.moved = 0; this.cv.setPointerCapture(e.pointerId); });
           this.cv.addEventListener('pointermove', e => { if (this.drag) { this.moved = Math.max(this.moved, Math.abs(e.clientX - this.drag[0])); this.yaw = this.drag[1] + (e.clientX - this.drag[0]) * .008; } });
-          const up = e => { if (e.pointerType !== 'mouse' && this.moved < 6) this.open = !this.open; this.drag = null; }; this.cv.addEventListener('pointerup', up); this.cv.addEventListener('pointercancel', up);
+          const up = e => { if (e.type === 'pointerup' && e.pointerType !== 'mouse' && this.moved < 6) toggleParts(); this.drag = null; }; this.cv.addEventListener('pointerup', up); this.cv.addEventListener('pointercancel', up);
           this.cv.style.cursor = 'grab'; this.cv.style.touchAction = 'pan-y';
         }
         load() {
           const add = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('could not load ' + src)); document.head.appendChild(s); });
           (window.THREE ? Promise.resolve() : add('assets/vendor/three-r170.min.js')).then(() => window.ROVER_GLB ? 0 : add('assets/rover.glb.js')).then(() => this.init()).catch(err => this.fail(err));
         }
-        fail(err) { if (err) console.error(err); this.fig.classList.remove('wait'); const n = document.createElement('span'); n.className = 'note'; n.textContent = '3D view unavailable in this browser'; this.fig.appendChild(n); }
+        fail(err) { if (err) console.error(err); this.fig.classList.remove('wait'); this.fig.classList.add('failed'); $('#roverTools').hidden = true; this.fig.append('The 3D model couldn’t load.'); }
         init() {
           const T = window.THREE; let r;
           try { r = this.r = new T.WebGLRenderer({ canvas: this.cv, antialias: true, alpha: true, powerPreference: 'default' }); } catch (err) { return this.fail(err); }
@@ -2195,6 +2554,7 @@ void main(){
           const key = new T.DirectionalLight(0xfff4e6, 1.7); key.position.set(-3, 5, 4); scene.add(key);
           const rim = new T.DirectionalLight(0xffd2b8, .6); rim.position.set(4, 2, -3); scene.add(rim);
           this.cam = new T.PerspectiveCamera(24, 4 / 3, .05, 60);
+          this.basis = this.cam.matrixWorld.clone();
           const model = this.model = new T.Group(); scene.add(model);
           const sc = document.createElement('canvas'); sc.width = sc.height = 128; const sg = sc.getContext('2d'), grd = sg.createRadialGradient(64, 64, 0, 64, 64, 64);
           grd.addColorStop(0, 'rgba(10,10,10,.55)'); grd.addColorStop(.55, 'rgba(10,10,10,.22)'); grd.addColorStop(1, 'rgba(10,10,10,0)'); sg.fillStyle = grd; sg.fillRect(0, 0, 128, 128);
@@ -2224,7 +2584,7 @@ void main(){
           });
           /* frame the machine with room for its separated parts */
           this.target = new T.Vector3(0, size.y * .48, 0); this.rad = Math.max(size.x, size.z) * .5 + .3;
-          this.ready = true; this.fig.classList.remove('wait'); this.resize();
+          this.ready = true; $('#roverTools').hidden = false; this.fig.classList.remove('wait'); this.resize();
         }
         theme() { if (this.shadow) this.shadow.material.opacity = TH.light ? .7 : .9; }
         resize() {
@@ -2232,51 +2592,274 @@ void main(){
           this.r.setSize(w, h, false); this.cam.aspect = w / h;
           const el = .3, dist = this.rad / Math.sin(this.cam.fov * Math.PI / 360) * (w / h < 1.2 ? 1.25 : 1);
           this.cam.position.set(0, this.target.y + Math.sin(el) * dist, Math.cos(el) * dist); this.cam.lookAt(this.target); this.cam.updateProjectionMatrix();
+          this.cam.updateMatrixWorld();
+        }
+        drawAxes(opacity) {
+          // Each column is one local axis seen from the rover camera.
+          this.axes.style.opacity = opacity;
+          if (!opacity) return;
+          const m = this.basis.multiplyMatrices(this.cam.matrixWorldInverse, this.model.matrixWorld).elements;
+          this.directions.forEach(([line, text], i) => {
+            const x = m[4 * i], y = -m[4 * i + 1];
+            const reach = 21 + 9 / Math.hypot(x, y);
+            line.setAttribute('x2', 21 * x);
+            line.setAttribute('y2', 21 * y);
+            text.setAttribute('x', reach * x);
+            text.setAttribute('y', reach * y);
+          });
         }
         tick(dt) {
           if (!this.ready) return; this.t += dt; this.resize();
-          this.e += ((this.open ? 1 : 0) - this.e) * (1 - Math.exp(-dt * (RM ? 30 : 3.2)));
-          if (!this.drag && !RM) this.yaw += dt * .09;
+          const goal = this.open || this.pinned ? 1 : 0;
+          if (RM && !this.redraw && this.e === goal && this.model.rotation.y === this.yaw && this.lastWidth === this.w) return;
+          this.lastWidth = this.w;
+          this.redraw = false;
+          this.e = RM ? goal : lerp(this.e, goal, 1 - Math.exp(-dt * 3.2));
+          if (!this.drag && !RM && !this.pinned && !this.open) this.yaw += dt * .09;
           this.model.rotation.y = this.yaw;
           for (const q of this.parts) { const dl = ASSEMBLIES[q.group].delay, f = easeIO(clamp((this.e - dl * .5) / (1 - dl * .5), 0, 1)); q.mesh.position.copy(q.base).addScaledVector(q.off, f); }
           this.model.updateMatrixWorld(true);
           const lo = smooth(.55, .85, this.e), T = window.THREE, v = new T.Vector3();
+          this.drawAxes(lo * .88);
+          const labels = [];
           this.groups.forEach((grp, gi) => {
             const lab = this.labs[gi]; if (lo < .01 || !grp.items.length) { lab.style.opacity = 0; return; }
             const dl = ASSEMBLIES[gi].delay, f = easeIO(clamp((this.e - dl * .5) / (1 - dl * .5), 0, 1)); v.set(0, 0, 0);
             const its = ASSEMBLIES[gi].dir === 'sides' ? grp.items.filter(([lc]) => lc.z > 0) : grp.items; for (const [lc, off] of its) v.add(lc.clone().addScaledVector(off, f)); v.divideScalar(Math.max(1, its.length));
             this.model.localToWorld(v); v.project(this.cam);
-            lab.style.transform = `translate(${((v.x + 1) / 2 * this.w + 10).toFixed(1)}px,${((1 - v.y) / 2 * this.h).toFixed(1)}px) translateY(-50%)`; lab.style.opacity = lo;
+            const x = clamp((v.x + 1) / 2 * this.w + 10, 10, this.w - lab.offsetWidth - 2);
+            const y = (1 - v.y) / 2 * this.h;
+            labels.push({ lab, x, y });
           });
+          // Keep projected assembly names readable when parts line up in perspective.
+          labels.sort((a, b) => a.y - b.y);
+          let bottom = this.h - 12;
+          for (let i = labels.length - 1; i >= 0; i--) {
+            labels[i].y = Math.min(labels[i].y, bottom);
+            bottom = labels[i].y - 21;
+          }
+          let top = 12;
+          for (const item of labels) {
+            const y = Math.max(top, item.y);
+            item.lab.style.transform = `translate(${item.x}px,${y}px) translateY(-50%)`;
+            item.lab.style.opacity = lo;
+            top = y + 21;
+          }
           this.r.render(this.scene, this.cam);
         }
       }
 
       /* ================= approach loop ================= */
-      function buildTrack() {
-        const svg = $('#track'), loop = $('#loop'); const W = loop.clientWidth; if (!W) return;
-        svg.setAttribute('viewBox', `0 0 ${W} 120`);
-        const cols = 4, gap = 24, cw = (W - gap * 3) / cols, xs = [0, 1, 2, 3].map(i => i * (cw + gap) + 14), y = 84;
-        const len = xs[3] - xs[0];
-        let s = `<line class="ln" x1="${xs[0]}" y1="${y}" x2="${W}" y2="${y}"/>`;
-        s += `<line class="lit" x1="${xs[0]}" y1="${y}" x2="${xs[3]}" y2="${y}" style="--len:${len}"/>`;
-        s += `<path class="ret" d="M${xs[3]} ${y - 12} C ${xs[3]} ${y - 74}, ${xs[0]} ${y - 74}, ${xs[0]} ${y - 12}" marker-end="url(#ah)"/>`;
-        s += `<defs><marker id="ah" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#E99A38"/></marker></defs>`;
-        xs.forEach((x, i) => { s += `<polygon class="node" data-i="${i}" points="${[0, 1, 2, 3, 4, 5].map(k => { const a = (k * 60 + 30) * Math.PI / 180; return (x + Math.cos(a) * 11).toFixed(1) + ',' + (y + Math.sin(a) * 11).toFixed(1); }).join(' ')}"/><circle class="core" data-i="${i}" cx="${x}" cy="${y}" r="3"/>`; });
-        svg.innerHTML = s;
+      const loop = $('#loop'), track = $('#track');
+      const stages = $$('.steps li', loop);
+      // C U L E T T E. One sequence drives both the engraved line and its timing.
+      const signature = ['-.-.', '..-', '.-..', '.', '-', '-', '.'];
+      const beats = signature.flatMap((letter, i) => [...letter].flatMap((mark, j) => [
+        mark === '.' ? 1 : 3,
+        j < letter.length - 1 ? 1 : i < signature.length - 1 ? 3 : 7
+      ]));
+      const units = beats.reduce((sum, length) => sum + length, 0);
+      let pulse, trackVisible = false;
+      function syncSignal() {
+        if (!pulse) return;
+        if (RM) pulse.cancel();
+        else if (trackVisible) pulse.play();
+        else pulse.pause();
+      }
+
+      function initTrack() {
+        const points = Array.from({length: 6}, (_, k) => {
+          const angle = (k * 60 + 30) * Math.PI / 180;
+          return [Math.cos(angle) * 11, Math.sin(angle) * 11].join(',');
+        }).join(' ');
+        track.innerHTML = `
+          <defs>
+            <marker id="ah" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L8 4L0 8z" fill="var(--amt)"/>
+            </marker>
+          </defs>
+          <path class="ln"/>
+          <path class="lit" pathLength="1"/>
+          <g class="ret">
+            <path class="signal" stroke-dasharray="${beats.join(' ')}" marker-start="url(#ah)"/>
+          </g>
+          ${stages.map(() => `<g class="station">
+            <polygon class="node" points="${points}"/>
+            <circle class="core" r="3"/>
+          </g>`).join('')}`;
+
+        // Match the vertical layout to the actual headings, including wrapped text.
+        const nodes = $$('.station', track), signal = $('.signal', track);
+        function layout() {
+          const vertical = stages[0].offsetLeft === stages[1].offsetLeft;
+          const positions = stages.map(li => vertical
+            ? [li.offsetLeft - 30, li.offsetTop + 13]
+            : [li.offsetLeft + 12, li.offsetTop - 32]);
+          const [x, y] = positions[0], [endX, endY] = positions.at(-1);
+          const line = 'M' + positions.join(' L');
+          for (const path of $$('.ln,.lit', track)) path.setAttribute('d', line);
+          const bend = vertical ? x + 3 : 67;
+          const curve = vertical
+            ? `M${x - 12} ${y} C${x - bend} ${y}, ${x - bend} ${endY}, ${x - 12} ${endY}`
+            : `M${x} ${y - 12} C${x} ${y - bend}, ${endX} ${y - bend}, ${endX} ${y - 12}`;
+          signal.setAttribute('d', curve);
+          signal.setAttribute('pathLength', units * Math.max(1, Math.round(signal.getTotalLength() / 220)));
+          positions.forEach(([cx, cy], i) => {
+            nodes[i].setAttribute('transform', `translate(${cx} ${cy})`);
+            nodes[i].style.setProperty('--arrival', [0.2, 1.56, 2.08, 3.4][i] + 's');
+          });
+        }
+        const resize = new ResizeObserver(layout);
+        resize.observe(loop);
+        stages.forEach(li => resize.observe(li));
+        layout();
+
+        // Soft 60 ms edges keep the dashes visible, even during the gaps.
+        if (signal.animate) {
+          const unit = 180, duration = units * unit + 6500;
+          const frames = [];
+          let time = 0;
+          for (let i = 0; i < beats.length; i += 2) {
+            const end = time + unit * beats[i];
+            frames.push(
+              {offset: time / duration, opacity: .62},
+              {offset: (time + 60) / duration, opacity: .91},
+              {offset: (end - 60) / duration, opacity: .91},
+              {offset: end / duration, opacity: .62}
+            );
+            time = end + unit * beats[i + 1];
+          }
+          frames.push({offset: 1, opacity: .62});
+          pulse = signal.animate(frames, {duration, delay: 4400, iterations: Infinity});
+          pulse.pause();
+        }
+        new IntersectionObserver(([entry]) => {
+          trackVisible = entry.isIntersecting;
+          if (trackVisible) loop.classList.add('go');
+          syncSignal();
+        }, {rootMargin: '-72px 0px -8%'}).observe(loop);
       }
 
       /* ================= boot ================= */
       const hero = new Hero();
-      const minis = $$('.pv canvas[data-w]').map(cv => new ({ thrust: Thrust })[cv.dataset.w](cv));
+      const minis = [new Thrust($('canvas[data-w=thrust]'))];
       const rover = new RoverGL($('#roverView'));
       const comps = [hero, ...minis, rover];
-      buildTrack(); new ResizeObserver(() => { buildTrack(); if ($('#loop').classList.contains('go')) lightNodes(true); }).observe($('#loop'));
-      function lightNodes(now) { $$('#track .node,#track .core').forEach(n => { const i = +n.dataset.i; if (now) n.classList.add('on'); else setTimeout(() => n.classList.add('on'), 200 + i * 1000); }); }
-      new IntersectionObserver((es, o) => { for (const e of es) if (e.isIntersecting) { $('#loop').classList.add('go'); lightNodes(RM); o.disconnect(); } }, { threshold: 0.4 }).observe($('#loop'));
+      document.fonts.ready.then(() => { for (const mini of minis) mini.onResize(); });
+      initTrack();
 
       addEventListener('scroll', () => $('#nav').classList.toggle('solid', scrollY > 40), { passive: true });
-      $('#form').addEventListener('submit', e => { e.preventDefault(); const f = e.target; if (!f.reportValidity()) return; f.innerHTML = '<p class="sent">Thank you. This preview does not send messages yet, so nothing has left your browser.</p>'; });
+      const menu = $('#menu');
+      const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
+      menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true')));
+      document.addEventListener('click', e => { if (!menu.contains(e.target)) closeMenu(); });
+      document.addEventListener('focusin', e => { if (!e.target.closest('#menu,#links')) closeMenu(); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          closeMenu(); menu.focus();
+        }
+      });
+      for (const link of $$('a[href^="#"]')) link.addEventListener('click', () => {
+        closeMenu();
+        const target = $(link.hash);
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      });
+
+      const sea = $('#sea'), overview = sea.alt;
+      // Match the source image's centered object-fit: cover crop in all three views.
+      const scope = $('.scope'), lens = $('.lens');
+      let lensX = .5, lensY = .5;
+      function setLens(on) {
+        scope.setAttribute('aria-pressed', String(on));
+        if (on) drawLens();
+      }
+      function drawLens() {
+        if (scope.getAttribute('aria-pressed') !== 'true' || !sea.naturalWidth) return;
+        const w = sea.clientWidth, h = sea.clientHeight, radius = lens.offsetWidth / 2;
+        const scale = 2 * Math.max(w / sea.naturalWidth, h / sea.naturalHeight);
+        const bw = sea.naturalWidth * scale, bh = sea.naturalHeight * scale;
+        const x = clamp(lensX * w, radius + 4, w - radius - 4);
+        const y = clamp(lensY * h, radius + 4, h - radius - 4);
+        lens.style.left = x + 'px';
+        lens.style.top = y + 'px';
+        lens.style.backgroundImage = `url("${sea.currentSrc}")`;
+        lens.style.backgroundSize = `${bw}px ${bh}px`;
+        lens.style.backgroundPosition = `${radius - bw / 2 - (x - w / 2) * 2}px ${radius - bh / 2 - (y - h / 2) * 2}px`;
+      }
+      function aimLens(e) {
+        const rect = scope.getBoundingClientRect();
+        lensX = (e.clientX - rect.left) / rect.width;
+        lensY = (e.clientY - rect.top) / rect.height;
+        drawLens();
+      }
+      scope.addEventListener('click', e => {
+        if (e.detail) aimLens(e);
+        else lensX = lensY = .5;
+        setLens(scope.getAttribute('aria-pressed') !== 'true');
+      });
+      scope.addEventListener('pointermove', e => {
+        if (scope.getAttribute('aria-pressed') === 'true') aimLens(e);
+      });
+      scope.addEventListener('keydown', e => {
+        if (e.key === 'Escape') return setLens(false);
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+        e.preventDefault();
+        lensX = clamp(lensX + (Number(e.key === 'ArrowRight') - Number(e.key === 'ArrowLeft')) * .08, 0, 1);
+        lensY = clamp(lensY + (Number(e.key === 'ArrowDown') - Number(e.key === 'ArrowUp')) * .08, 0, 1);
+        setLens(true);
+      });
+      scope.addEventListener('blur', () => setLens(false));
+      sea.addEventListener('load', drawLens);
+      new ResizeObserver(drawLens).observe(sea);
+      for (const view of $$('[data-view]')) view.addEventListener('click', () => {
+        setLens(false);
+        sea.src = 'assets/ocea-' + view.dataset.view;
+        sea.alt = view.dataset.alt || overview;
+        for (const button of $$('[data-view]')) button.setAttribute('aria-pressed', String(button === view));
+      });
+
+      const recipient = $('#email').href.slice('mailto:'.length);
+      const form = $('#form'), status = $('#status'), message = $('#fm');
+      const draft = () => [message.value.trim(), '', ...[$('#fn').value.trim(), $('#fe').value.trim()].filter(Boolean)].join('\r\n');
+      form.addEventListener('input', () => {
+        message.setCustomValidity(message.value.trim() ? '' : 'Please describe your project.');
+        status.textContent = '';
+      });
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const url = $('#email').href + '?subject=Project%20enquiry&body=' + encodeURIComponent(draft());
+        if (url.length > 1900) {
+          status.textContent = 'This draft is long. Copy the enquiry and paste it into an email to ' + recipient + '.';
+          return;
+        }
+        status.textContent = 'Send the draft in your email app. If it didn’t open, copy the enquiry and email us directly.';
+        location.href = url;
+      });
+      $('#copy').addEventListener('click', async () => {
+        if (!form.reportValidity()) return;
+        try {
+          await navigator.clipboard.writeText(draft());
+          status.textContent = 'Enquiry copied. Paste it into an email to ' + recipient + '.';
+        } catch {
+          message.select();
+          status.textContent = 'Copy the selected message and email it to ' + recipient + '.';
+        }
+      });
+
+      function setMotion(paused) {
+        RM = paused;
+        if (paused) hero.filament?.cancel();
+        else hero.applyCoefficients();
+        ROOT.classList.toggle('paused', RM);
+        syncSignal();
+        const label = RM ? 'Resume animations' : 'Pause animations';
+        $('#motion').title = label;
+        $('#motion').setAttribute('aria-label', label);
+      }
+      setMotion(RM);
+      motionPreference.addEventListener('change', e => setMotion(e.matches));
+      $('#motion').addEventListener('click', () => setMotion(!RM));
 
       /* theme switch */
       function setTheme(t) {
@@ -2284,21 +2867,35 @@ void main(){
         readTheme();
         $('#navbrand').innerHTML = logoSVG('n'); $('#footbrand').innerHTML = logoSVG('ft');
         $('#tgl').setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-        for (const c of comps) if (c.theme) c.theme();
+        for (const c of comps) { c.redraw = true; if (c.theme) c.theme(); }
       }
       $('#tgl').setAttribute('aria-label', TH.light ? 'Switch to dark theme' : 'Switch to light theme');
       $('#tgl').addEventListener('click', () => setTheme(TH.light ? 'dark' : 'light'));
 
       let last = performance.now();
       /* each component runs at its own frame budget, and only while on screen */
-      const loopF = now => { const dt = Math.min(0.1, (now - last) / 1000); last = now; for (const c of comps) { if (!c.visible) { c.acc = 0; continue; } c.acc = (c.acc || 0) + dt; if (c.acc + 1e-3 < 1 / (c.fps || 60)) continue; const step = Math.min(0.1, c.acc); c.acc = 0; try { c.tick(step); } catch (err) { console.error(err); c.visible = false; } } requestAnimationFrame(loopF); };
+      const loopF = now => {
+        const dt = Math.min(0.1, (now - last) / 1000);
+        last = now;
+        for (const c of comps) {
+          if (!c.visible || (c === hero && c.state === 'idle')) { c.acc = 0; continue; }
+          c.acc = (c.acc || 0) + dt;
+          if (c.acc + .001 < 1 / (c.fps || 60)) continue;
+          const step = Math.min(.1, c.acc);
+          c.acc = 0;
+          try {
+            if (RM && c === hero) {
+              if (!c.show) c.tick(0);
+              else if (c.redraw) c.draw();
+              c.redraw = false;
+            } else c.tick(step);
+          } catch (err) { console.error(err); c.visible = false; }
+        }
+        requestAnimationFrame(loopF);
+      };
       requestAnimationFrame(loopF);
 
-      /* ================= intro: the culet seeds the crystal ================= */
-      function revealCopy() {
-        document.body.classList.remove('pre-intro');
-        $$('.hero .fade-up').forEach((el, i) => setTimeout(() => el.classList.add('in'), 250 + i * 160));
-      }
+      /* Intro: the culet seeds the crystal. */
       function seedFly(x0, y0) {
         const r = hero.cv.getBoundingClientRect(), x1 = r.left + hero.cx, y1 = r.top + hero.cy;
         const d = document.createElement('div'); d.className = 'seedfly'; document.body.appendChild(d);
@@ -2309,7 +2906,8 @@ void main(){
       }
       function intro() {
         const ov = $('#intro');
-        if (RM) { ov.remove(); revealCopy(); hero.nucleate(); return; }
+        if (RM || location.hash || !ov.animate || scrollY) { ov.remove(); hero.nucleate(); return; }
+        ov.hidden = false;
         document.body.classList.add('locked');
         ov.insertAdjacentHTML('afterbegin', logoSVG('i'));
         const svg = $('.lg', ov), A = [], q = s => $$(s, svg);
@@ -2323,22 +2921,35 @@ void main(){
         an(q('.wclip'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 950, delay: 2250, easing: 'cubic-bezier(.65,0,.25,1)' });
         an(q('.whead'), [{ transform: 'translateX(0)', opacity: 0 }, { opacity: 1, offset: .06 }, { transform: 'translateX(2050px)', opacity: 1, offset: .94 }, { transform: 'translateX(2110px)', opacity: 0 }], { duration: 950, delay: 2250, easing: 'cubic-bezier(.65,0,.25,1)' });
         let gone = false;
-        const flip = (fast) => {
+        const flip = () => {
           if (gone) return; gone = true; A.forEach(a => a.finish());
           const nav = $('#navbrand .lg'), from = svg.getBoundingClientRect(), to = nav.getBoundingClientRect(), s = to.width / from.width;
           seedFly(from.left + 470 / 3200 * from.width, from.top + 428 / 850 * from.height);
-          const D = fast ? 650 : 1100;
+          const D = 900;
           svg.animate([{ transform: 'none' }, { transform: `translate(${to.left - from.left}px,${to.top - from.top}px) scale(${s})` }], { duration: D, easing: 'cubic-bezier(.7,0,.15,1)', fill: 'forwards' });
           ov.animate([{ backgroundColor: rgba(TH.bg, 1) }, { backgroundColor: rgba(TH.bg, 0) }], { duration: D * .8, delay: D * .2, fill: 'forwards' });
           $('.skip', ov).style.opacity = 0;
-          setTimeout(() => { revealCopy(); ov.remove(); document.body.classList.remove('locked'); }, D);
+          setTimeout(() => { ov.remove(); document.body.classList.remove('locked'); }, D);
         };
-        const t = window.__holdIntro ? 0 : setTimeout(() => flip(false), 3500);
-        const skip = () => { clearTimeout(t); flip(true); };
-        $('.skip', ov).addEventListener('click', skip); addEventListener('keydown', skip, { once: true }); addEventListener('wheel', skip, { once: true, passive: true }); ov.addEventListener('pointerdown', e => { if (!e.target.closest('.skip')) skip(); });
+        const timer = setTimeout(flip, 3300);
+        const skip = () => {
+          clearTimeout(timer);
+          if (!ov.isConnected) return;
+          ov.remove();
+          const seed = $('.seedfly');
+          if (seed) {
+            seed.getAnimations().forEach(animation => animation.cancel());
+            seed.remove();
+          }
+          document.body.classList.remove('locked');
+          hero.nucleate();
+        };
+        ov.addEventListener('click', skip);
+        addEventListener('keydown', skip, { once: true });
+        addEventListener('wheel', skip, { once: true, passive: true });
+        addEventListener('hashchange', skip, { once: true });
       }
-      document.fonts.ready.then(intro);
-      window.__culette = { hero, minis, rover, setTheme };
+      intro();
     }
   </script>
 </body>
